@@ -3,105 +3,64 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 interface AISectionProps {
   onOpenBookCall: () => void;
 }
 
 export function AISection({ onOpenBookCall }: AISectionProps) {
-  const pillars = [
-    {
-      num: "01",
-      title: "Autonomous Reconciliation",
-      desc: "Instant matching of subledger variances, bank feeds, and intercompany balances.",
-    },
-    {
-      num: "02",
-      title: "Regulatory XML Auditing",
-      desc: "Pre-submission semantic validation for ZATCA Phase 2 and UAE Corporate Tax.",
-    },
-    {
-      num: "03",
-      title: "Predictive Field Supply Chain",
-      desc: "Real-time stock anomaly detection and automated reorder triggers across regional hubs.",
-    },
-  ];
-
   return (
-    <section id="ai-solutions" className="py-24 lg:py-28 bg-[#fbfcfd] relative overflow-hidden border-b border-slate-200">
+    <section id="ai-solutions" className="py-20 lg:py-24 bg-white relative overflow-hidden">
+      {/* Subtle 090 Architectural Glass Fins Backdrop */}
+      <div className="absolute inset-0 pointer-events-none opacity-45">
+        <Image
+          src="/assets/090/shutterstock_2744858937.jpg"
+          alt="Architectural glass backdrop"
+          fill
+          sizes="100vw"
+          className="object-cover object-right"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent" />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT 6 COLS: Architectural Enterprise Intelligence Schematic */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="border border-slate-300 rounded-sm bg-white p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#081b47]">
-                  <span className="w-2 h-2 rounded-xs bg-[#081b47]" />
-                  <span>Architecture // OCI Generative AI</span>
-                </div>
-                <span className="text-[10px] font-mono text-slate-500 uppercase">
-                  Enterprise-Grade
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                {pillars.map((p) => (
-                  <div
-                    key={p.num}
-                    className="p-4 rounded-xs border border-slate-200 bg-[#f8f9fb] flex items-start gap-3.5 hover:border-slate-400 transition-colors"
-                  >
-                    <span className="font-mono text-xs font-bold text-[#081b47] shrink-0 mt-0.5">
-                      {p.num}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#081b47] uppercase font-mono tracking-wider">
-                        {p.title}
-                      </div>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans-clean">
-                        {p.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-500">
-                <span>Native Oracle Fusion AI Rails</span>
-                <span className="text-[#081b47] font-semibold">Zero Hallucination Tolerance</span>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* LEFT: Robotic AI Hand holding glowing AI core strictly matching user design */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-full max-w-[340px] aspect-[4/5] flex items-center justify-center">
+              <Image
+                src="/assets/ai/ai-robot-hand.png"
+                alt="AI Across Oracle Engagement"
+                fill
+                priority
+                className="object-contain"
+              />
             </div>
           </div>
 
-          {/* RIGHT 6 COLS: Editorial Copy & Executive CTAs */}
-          <div className="lg:col-span-6 space-y-6 max-w-xl">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#081b47]">
-                <span className="w-2 h-2 rounded-xs bg-[#081b47]" />
-                <span>Enterprise Intelligence</span>
-              </div>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#081b47] tracking-tight leading-[1.15]">
-                AI Across the Entire Oracle Lifecycle.
-              </h2>
-            </div>
+          {/* RIGHT: Copy & CTA strictly matching user design */}
+          <div className="lg:col-span-7 space-y-4 max-w-xl">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              AI Across the <br />
+              Entire Oracle Engagement
+            </h2>
 
-            <p className="text-sm text-slate-600 leading-relaxed font-sans-clean">
-              We reject cosmetic AI toys. We architect targeted machine intelligence directly into Oracle Fusion Cloud workflows—accelerating implementation discovery by 40%, automating high-volume financial reconciliations, and enforcing sovereign data residency across GCC jurisdictions.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              We don&apos;t just apply AI inside Oracle — we use it to accelerate discovery, improve project delivery, and unlock Oracle&apos;s latest AI capabilities for our clients.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 onClick={onOpenBookCall}
-                className="bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm transition-colors shadow-xs"
+                className="bg-[#1e4cd6] hover:bg-[#081b47] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
-                Book Executive Briefing
+                Book a Discovery Call
               </button>
               <Link
                 href="/ai-solutions"
-                className="bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs uppercase tracking-wider px-5 py-3.5 rounded-sm border border-slate-300 transition-colors shadow-2xs inline-flex items-center gap-2"
+                className="bg-white hover:bg-slate-50 text-[#081b47] font-semibold text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-200 transition-colors shadow-xs"
               >
-                <span>Explore AI Practice</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                Explore AI Architecture
               </Link>
             </div>
           </div>
