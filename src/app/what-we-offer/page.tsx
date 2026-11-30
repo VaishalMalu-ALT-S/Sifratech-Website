@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BookCallModal } from "@/components/BookCallModal";
@@ -22,105 +21,111 @@ export default function WhatWeOfferPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#fafbfc] text-slate-900 flex flex-col font-sans-clean">
       <Navbar onOpenBookCall={() => handleOpenBook("Oracle Solution Assessment")} />
 
       <main className="flex-1">
         <SubpageHero
+          categoryCode="PRACTICE MATRIX"
           badge="Enterprise Oracle Suite"
-          title="Oracle Cloud ERP & E-Business Suite."
-          titleHighlight="Engineered for GCC Scale."
-          description="From sovereign multi-currency ledgers to ZATCA Phase 2 compliance and mission-critical supply chains, we deliver senior architect-led implementations across UAE, Saudi Arabia, and Qatar."
+          title="Oracle Cloud ERP &amp;"
+          titleHighlight="E-Business Suite Practice."
+          description="Senior-led Oracle Fusion Cloud and EBS implementations for conglomerates, sovereign entities, and multi-tier operators across UAE, Saudi Arabia, and Qatar."
           breadcrumbs={[{ label: "What We Offer" }]}
-          ctaText="Book Strategic Briefing"
+          ctaText="Schedule Strategic Briefing"
           onCtaClick={() => handleOpenBook("What We Offer Overview")}
-          secondaryCtaText="Explore Case Studies"
+          secondaryCtaText="Explore Case Outcomes"
           secondaryCtaHref="/case-studies"
         />
 
-        {/* Value Proposition Pills */}
-        <section className="py-12 bg-slate-50/70 border-b border-slate-200/60">
+        {/* Factsheet Ledger Strip */}
+        <section className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1e4cd6] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 py-6 text-left">
+              <div className="p-4 sm:px-6">
+                <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block">
+                  Mandate 01 // Sovereign Compliance
+                </span>
+                <div className="font-editorial text-xl font-medium text-[#081b47] mt-1">
+                  GCC Native Architecture
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">GCC Native Compliance</h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Pre-configured ZATCA Phase 2 Fatoora XML, UAE FTA 9% Corporate Tax, and automated WPS payroll.
-                  </p>
-                </div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed font-normal">
+                  Certified for ZATCA Phase 2 Fatoora XML clearance, UAE FTA 9% Corporate Tax, and MOHRE/GOSI payroll.
+                </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1e4cd6] flex items-center justify-center shrink-0">
-                  <Zap className="w-5 h-5" />
+              <div className="p-4 sm:px-6">
+                <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block">
+                  Mandate 02 // Operational Continuity
+                </span>
+                <div className="font-editorial text-xl font-medium text-[#081b47] mt-1">
+                  Zero-Downtime Migration
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">Zero-Downtime Migration</h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Battle-tested EBS 12.1/12.2 to Fusion Cloud cutover runbooks proven across 40+ active sites.
-                  </p>
-                </div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed font-normal">
+                  Battle-tested EBS 12.1/12.2 to Fusion Cloud cutover runbooks proven across 40+ active project sites.
+                </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1e4cd6] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-5 h-5" />
+              <div className="p-4 sm:px-6">
+                <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block">
+                  Mandate 03 // Accountability
+                </span>
+                <div className="font-editorial text-xl font-medium text-[#081b47] mt-1">
+                  Senior-Led Delivery
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">Senior-Led Accountability</h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Principal architects stay on the ground in Dubai, Riyadh, and Doha from design through go-live.
-                  </p>
-                </div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed font-normal">
+                  Principal architects stay on the ground in Dubai, Riyadh, and Doha from initial discovery through go-live.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Modules Grid */}
-        <section className="py-20 bg-white">
+        {/* Practice Portfolio Grid (Clean Architectural Hairline Layout) */}
+        <section className="py-16 sm:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold text-[#1e4cd6] uppercase tracking-wider">
-                Full-Lifecycle Offerings
+              <span className="text-xs font-mono uppercase tracking-widest text-slate-500 block">
+                Practice Portfolio
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-                Explore Our Oracle Practices
+              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#081b47] tracking-tight mt-1">
+                Full-Lifecycle Oracle Practices
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                Click any practice area to review architecture details, standard deliverables, and regulatory frameworks.
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 font-normal">
+                Select a practice domain to examine architectural blueprints, standard enterprise deliverables, and statutory coverage.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {productList.map((prod) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {productList.map((prod, idx) => (
                 <div
                   key={prod.id}
-                  className="rounded-3xl p-6 bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-xl hover:shadow-blue-950/5 transition-all duration-300 flex flex-col justify-between group"
+                  className="border border-slate-200 rounded-xl p-6 sm:p-7 bg-[#fbfcfd] hover:bg-white hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group shadow-xs"
                 >
                   <div className="space-y-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">
-                      <span>{prod.gccCompliance}</span>
+                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                        Practice 0{idx + 1}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#1e4cd6] font-semibold">
+                        {prod.gccCompliance.split("&")[0]}
+                      </span>
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#1e4cd6] transition-colors">
+                      <h3 className="font-editorial text-xl font-medium text-[#081b47] group-hover:text-[#1e4cd6] transition-colors">
                         {prod.title}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
                         {prod.subtitle}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {prod.modules.slice(0, 4).map((mod) => (
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {prod.modules.map((mod) => (
                         <span
                           key={mod}
-                          className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200/60"
+                          className="text-[11px] font-medium px-2.5 py-0.5 rounded bg-white text-slate-700 border border-slate-200"
                         >
                           {mod}
                         </span>
@@ -128,20 +133,20 @@ export default function WhatWeOfferPage() {
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-6 mt-6 border-t border-slate-200/80 flex items-center justify-between">
                     <Link
                       href={`/what-we-offer/${prod.slug}`}
-                      className="text-xs font-bold text-[#081b47] group-hover:text-[#1e4cd6] flex items-center gap-1.5 transition-colors"
+                      className="text-xs font-semibold text-[#081b47] group-hover:text-[#1e4cd6] flex items-center gap-1.5 transition-colors"
                     >
-                      <span>Explore Architecture</span>
+                      <span>Examine Architecture</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
 
                     <button
                       onClick={() => handleOpenBook(`Walkthrough: ${prod.title}`)}
-                      className="text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+                      className="text-[11px] font-mono text-slate-500 hover:text-slate-900 transition-colors uppercase"
                     >
-                      Request Scope
+                      Scope Review
                     </button>
                   </div>
                 </div>
@@ -150,21 +155,24 @@ export default function WhatWeOfferPage() {
           </div>
         </section>
 
-        {/* Bottom Banner */}
+        {/* Executive Action Banner */}
         <section className="py-16 bg-[#081b47] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Ready to scope your Oracle Cloud transformation?
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+            <span className="text-xs font-mono tracking-widest uppercase text-sky-300">
+              Executive Engagement Desk
+            </span>
+            <h2 className="font-editorial text-2xl sm:text-4xl font-medium tracking-tight">
+              Evaluate your enterprise migration roadmap
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Our Dubai and Riyadh solutions architects review existing architectures, cutover risks, and regulatory requirements with no obligation.
+            <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed font-normal">
+              Our Dubai and Riyadh solutions architects review legacy EBS customizations, sizing models, and regulatory clearance paths under mutual NDA.
             </p>
-            <div>
+            <div className="pt-2">
               <button
                 onClick={() => handleOpenBook("Executive Architecture Discovery")}
-                className="bg-[#1e4cd6] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full transition-all duration-200 shadow-lg shadow-blue-900/30"
+                className="bg-[#1e4cd6] hover:bg-blue-600 text-white font-semibold text-xs tracking-wide px-8 py-3.5 rounded-full transition-all duration-200 shadow-sm"
               >
-                Schedule Architecture Review
+                Schedule Technical Architecture Review
               </button>
             </div>
           </div>

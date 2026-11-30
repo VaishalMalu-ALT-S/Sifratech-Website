@@ -18,29 +18,56 @@
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #fafbfc;
     color: #0f172a;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     overflow-x: hidden;
+    letter-spacing: -0.011em;
   }
 
   /* Consistent focus visible style across all interactive elements */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1e4cd6;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #081b47;
   }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Editorial Serif & Consulting Typography Tokens */
+.font-editorial {
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Architectural Hairline Rules */
+.hairline-border {
+  border-color: #e2e8f0;
+}
+
+.hairline-b {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hairline-t {
+  border-top: 1px solid #e2e8f0;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
