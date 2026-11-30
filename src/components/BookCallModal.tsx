@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import confetti from "canvas-confetti";
 import { X } from "lucide-react";
 
 interface BookCallModalProps {
@@ -67,16 +66,23 @@ export function BookCallModal({
 
     setLoading(true);
 
-    setTimeout(() => {
+    setTimeout(async () => {
       setLoading(false);
       setSubmitted(true);
 
-      // Trigger celebratory confetti
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.6 },
-      });
+      // Trigger celebratory confetti in browser
+      try {
+        if (typeof window !== "undefined") {
+          const confetti = (await import("canvas-confetti")).default;
+          confetti({
+            particleCount: 80,
+            spread: 60,
+            origin: { y: 0.6 },
+          });
+        }
+      } catch {
+        // Fallback silently if confetti is unavailable
+      }
     }, 500);
   };
 

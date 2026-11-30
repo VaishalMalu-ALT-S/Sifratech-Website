@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Calendar,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SubpageHero } from "@/components/SubpageHero";
@@ -42,14 +41,21 @@ export default function BookACallPage() {
 
     setLoading(true);
 
-    setTimeout(() => {
+    setTimeout(async () => {
       setLoading(false);
       setSubmitted(true);
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.6 },
-      });
+      try {
+        if (typeof window !== "undefined") {
+          const confetti = (await import("canvas-confetti")).default;
+          confetti({
+            particleCount: 80,
+            spread: 60,
+            origin: { y: 0.6 },
+          });
+        }
+      } catch {
+        // Fallback silently if confetti is unavailable
+      }
     }, 500);
   };
 
