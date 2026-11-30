@@ -125,30 +125,29 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
   const visibleIndustries = industries.slice(startIndex, startIndex + visibleCount);
 
   return (
-    <section id="industries" className="py-24 lg:py-28 bg-white relative overflow-hidden border-b border-slate-200">
+    <section id="industries" className="py-24 lg:py-28 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Dossier Indicator + Editorial Heading + Carousel Arrows */}
+        {/* Top Row: Heading Left + Circular Carousel Arrows Right (matching reference) */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#081b47]">
-              <span className="w-2 h-2 rounded-xs bg-[#081b47]" />
-              <span>Industry Practice // Sector Blueprints</span>
-            </div>
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#081b47] tracking-tight leading-[1.15]">
+            <span className="inline-block bg-blue-50 text-[#1e4cd6] border border-blue-200/70 text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full">
+              Sectors
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Industries We Elevate.
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed font-sans-clean">
-              Oracle technical proficiency is a baseline requirement; sovereign operational depth makes the difference. Our practice leads have directed site, clinical, and logistics operations across the GCC.
+            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Oracle implementation knowledge is necessary but not sufficient — the difference shows up in whether your consultants have actually run operations in your industry. Ours have.
             </p>
           </div>
 
-          {/* Minimalist Architectural Prev / Next Controls */}
-          <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
+          {/* Circular Prev / Next Navigation Controls */}
+          <div className="flex items-center gap-2.5 self-start sm:self-end shrink-0">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous industries"
-              className="w-10 h-10 rounded-sm border border-slate-300 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47]"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -156,7 +155,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next industries"
-              className="w-10 h-10 rounded-sm border border-slate-300 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47]"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -164,7 +163,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
         </div>
 
         {/* 4-Column Tall Portrait Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleIndustries.map((ind) => {
             const isActive = ind.id === activeId;
 
@@ -175,10 +174,10 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
                   setActiveId(ind.id);
                   onOpenBookCall(`Industry Advisory: ${ind.name}`);
                 }}
-                className={`group relative rounded-sm min-h-[430px] overflow-hidden cursor-pointer text-white border transition-all duration-300 flex flex-col justify-between ${
+                className={`group relative rounded-3xl min-h-[410px] overflow-hidden cursor-pointer text-white border transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between ${
                   isActive
-                    ? "border-[#081b47] shadow-md ring-1 ring-[#081b47]"
-                    : "border-slate-300/80 shadow-xs hover:border-slate-400"
+                    ? "border-[#1e4cd6] ring-2 ring-[#1e4cd6]/40 shadow-xl shadow-blue-950/20"
+                    : "border-slate-200/40 shadow-md hover:shadow-lg hover:border-slate-300"
                 }`}
               >
                 {/* Rich Real-World Sector Photography */}
@@ -190,38 +189,38 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
-                {/* Natural Dark Vignette for High Editorial Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#051126]/95 via-[#051126]/50 to-[#051126]/30 transition-opacity duration-300" />
+                {/* Natural Dark Vignette for Crisp Contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#051126]/95 via-[#051126]/40 to-[#051126]/30 transition-opacity duration-300" />
 
-                {/* Top Corner: Monospaced Index + Audited Benchmark */}
-                <div className="relative z-10 p-5 flex items-center justify-between border-b border-white/10">
-                  <span className="text-xs font-mono font-bold tracking-widest text-white/80">
-                    SECTOR // {ind.num}
+                {/* Top Corner: Number + Clean Outcome Tag (No glowing status dots) */}
+                <div className="relative z-10 p-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-white/70">
+                    {ind.num}
                   </span>
                   <div className="text-right">
-                    <span className="inline-block text-[10px] font-mono font-semibold px-2.5 py-1 rounded-xs bg-black/60 border border-white/20 text-white backdrop-blur-xs">
+                    <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-900/75 border border-white/20 text-white shadow-xs">
                       {ind.metric} {ind.metricLabel}
                     </span>
                   </div>
                 </div>
 
-                {/* Bottom Content: Clean Editorial Sector Summary */}
+                {/* Bottom Content: Clean Editorial Card */}
                 <div className="relative z-10 p-5 space-y-3">
                   <div className="space-y-1">
-                    <h3 className="font-editorial text-xl font-medium text-white tracking-tight leading-snug group-hover:text-sky-200 transition-colors">
+                    <h3 className="text-lg font-bold text-white tracking-tight leading-snug group-hover:text-sky-200 transition-colors">
                       {ind.name}
                     </h3>
-                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed font-sans-clean">
+                    <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
                       {ind.description}
                     </p>
                   </div>
 
-                  {/* Clean Architectural Module Tags */}
+                  {/* Clean module tags */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {ind.oracleModules.map((mod) => (
                       <span
                         key={mod}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-xs bg-white/15 text-slate-200 border border-white/15"
+                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/15 text-white border border-white/15"
                       >
                         {mod}
                       </span>
@@ -229,17 +228,17 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
                   </div>
 
                   {/* Clean Text Action Link */}
-                  <div className="pt-3 flex items-center justify-between border-t border-white/15">
+                  <div className="pt-2 flex items-center justify-between border-t border-white/15">
                     <Link
                       href={`/industries/${ind.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-xs font-semibold text-white group-hover:text-sky-300 transition-colors flex items-center gap-1.5 uppercase tracking-wider font-mono"
+                      className="text-xs font-semibold text-white group-hover:text-sky-200 transition-colors flex items-center gap-1.5"
                     >
-                      <span>Explore Sector Practice</span>
+                      <span>Explore Advisory</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
-                    <span className="text-[10px] text-slate-400 font-mono">
-                      GCC
+                    <span className="text-[10px] text-slate-400 font-medium">
+                      GCC Practice
                     </span>
                   </div>
                 </div>
@@ -248,8 +247,8 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
           })}
         </div>
 
-        {/* Subtle Progress Bar Indicator */}
-        <div className="flex items-center justify-center gap-1.5 mt-8">
+        {/* Subtle Carousel Dots Indicator */}
+        <div className="flex items-center justify-center gap-2 mt-8">
           {industries.map((ind, idx) => {
             const isCurrent = ind.id === activeId;
             return (
@@ -262,8 +261,8 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
                   if (idx < startIndex) setStartIndex(idx);
                   else if (idx >= startIndex + visibleCount) setStartIndex(Math.min(maxStart, idx - visibleCount + 1));
                 }}
-                className={`h-1 transition-all duration-300 rounded-none ${
-                  isCurrent ? "w-8 bg-[#081b47]" : "w-3 bg-slate-200 hover:bg-slate-300"
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  isCurrent ? "w-7 bg-[#1e4cd6]" : "w-1.5 bg-slate-300 hover:bg-slate-400"
                 }`}
               />
             );
