@@ -463,9 +463,8 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
 
                     {/* Top Overlay Badge & Mini Player Controls */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white shadow-xs">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>{active.videoBadge || "Live Operational Preview"}</span>
+                      <div className="text-[11px] font-semibold text-white/90 drop-shadow-md">
+                        {active.videoBadge || "Operational Delivery"}
                       </div>
 
                       {active.videoUrl && !videoError && (
