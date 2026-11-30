@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play, Pause, Volume2, VolumeX, Maximize2 } from "lucide-react";
 
 interface CaseStudiesSectionProps {
   onOpenBookCall: (caseStudyTitle?: string) => void;
@@ -21,6 +21,8 @@ interface CaseStudyStory {
   impactStat: string;
   impactLabel: string;
   photo: string;
+  videoUrl?: string;
+  videoBadge?: string;
   leadName: string;
   leadRole: string;
   leadImage: string;
@@ -31,6 +33,10 @@ interface CaseStudyStory {
 export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [hasScrolledIntoView, setHasScrolledIntoView] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [videoError, setVideoError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
   const [counts, setCounts] = useState({
@@ -60,6 +66,8 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
       impactStat: "18%",
       impactLabel: "Project Margin Recovered",
       photo: "/assets/sectors/construction.jpg",
+      videoUrl: "https://upload.wikimedia.org/wikipedia/commons/2/23/Time-lapse_of_building_demolition_and_reconstruction_in_Zurich.webm",
+      videoBadge: "High-Rise Construction Time-lapse",
       leadName: "Harvey Specter",
       leadRole: "Engagement Director",
       leadImage: "/assets/team/harvey_specter.jpg",
@@ -86,6 +94,8 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
       impactStat: "99.4%",
       impactLabel: "Inventory Accuracy",
       photo: "/assets/sectors/healthcare.jpg",
+      videoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Nueva_Central_de_la_Asistencia_P%C3%BAblica.webm",
+      videoBadge: "Clinical Operations & Facility Overview",
       leadName: "Sarah Williams",
       leadRole: "Finance & ZATCA Lead",
       leadImage: "/assets/team/sarah_williams.jpg",
@@ -112,6 +122,8 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
       impactStat: "30%",
       impactLabel: "Faster Vessel Turnaround",
       photo: "/assets/sectors/marine.jpg",
+      videoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/73/Container_ship.webm",
+      videoBadge: "Maritime Logistics & Port Operations",
       leadName: "Omar Khalid",
       leadRole: "SCM & Logistics Lead",
       leadImage: "/assets/team/omar_khalid.jpg",
@@ -138,6 +150,8 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
       impactStat: "60%",
       impactLabel: "Faster Group Close",
       photo: "/assets/sectors/hospitality.jpg",
+      videoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Dubai%2C_UAE.webm",
+      videoBadge: "Dubai Destination & Portfolio Skyline",
       leadName: "Amelia Carter",
       leadRole: "HCM & Payroll Lead",
       leadImage: "/assets/team/amelia_carter.jpg",
@@ -186,6 +200,41 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
 
     return () => clearInterval(interval);
   }, [hasScrolledIntoView]);
+
+  useEffect(() => {
+    setVideoError(false);
+    setIsPlaying(true);
+    if (videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, [activeIdx]);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play().catch(() => {});
+      setIsPlaying(true);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
+  const toggleFullscreen = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.requestFullscreen) {
+      videoRef.current.requestFullscreen();
+    }
+  };
 
   const active = stories[activeIdx];
 
@@ -374,7 +423,7 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
                 </div>
               </div>
 
-              {/* RIGHT 5 COLS: Framed Real-World Preview Screen with 090 Icy Glass Curve */}
+              {/* RIGHT 5 COLS: Framed Real-World Preview Screen with Live Open-Source Video */}
               <div className="lg:col-span-5">
                 <div className="relative rounded-2xl overflow-hidden bg-[#eaf2ff] p-4 sm:p-5 border border-blue-200/70 shadow-inner">
                   <Image
@@ -384,22 +433,76 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
                     sizes="500px"
                     className="object-cover opacity-80 pointer-events-none"
                   />
-                  {/* Framed Screen Image */}
-                  <div className="relative aspect-[4/4.4] w-full rounded-xl overflow-hidden shadow-lg border border-white">
-                    <Image
-                      src={active.photo}
-                      alt={active.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 440px"
-                      className="object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030919]/85 via-transparent to-transparent" />
+                  {/* Framed Screen Container with Video Player & Image Fallback */}
+                  <div className="relative aspect-[4/4.4] w-full rounded-xl overflow-hidden shadow-lg border border-white bg-slate-950 group/video">
+                    {active.videoUrl && !videoError ? (
+                      <video
+                        ref={videoRef}
+                        key={active.videoUrl}
+                        src={active.videoUrl}
+                        poster={active.photo}
+                        autoPlay
+                        loop
+                        muted={isMuted}
+                        playsInline
+                        onError={() => setVideoError(true)}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Image
+                        src={active.photo}
+                        alt={active.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 440px"
+                        className="object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    )}
 
-                    {/* Floating Metric Overlay inside Preview */}
-                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-lg border border-white flex items-center justify-between">
+                    {/* Gradient Protection for Readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030919]/90 via-transparent to-[#030919]/40 pointer-events-none" />
+
+                    {/* Top Overlay Badge & Mini Player Controls */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white shadow-xs">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>{active.videoBadge || "Live Operational Preview"}</span>
+                      </div>
+
+                      {active.videoUrl && !videoError && (
+                        <div className="flex items-center gap-1.5 opacity-0 group-hover/video:opacity-100 transition-opacity duration-200">
+                          <button
+                            type="button"
+                            onClick={togglePlay}
+                            className="w-7 h-7 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-transform active:scale-90"
+                            aria-label={isPlaying ? "Pause video" : "Play video"}
+                          >
+                            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={toggleMute}
+                            className="w-7 h-7 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-transform active:scale-90"
+                            aria-label={isMuted ? "Unmute video" : "Mute video"}
+                          >
+                            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={toggleFullscreen}
+                            className="w-7 h-7 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-transform active:scale-90 hidden sm:flex"
+                            aria-label="Fullscreen video"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Floating Metric Overlay inside Preview (cloning user reference media_1796056114263_c88ac692.jpg) */}
+                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-xl border border-white flex items-center justify-between z-10">
                       <div>
                         <div className="text-[10px] font-bold uppercase tracking-wider text-[#1e4cd6]">
-                          Verified Outcome
+                          VERIFIED OUTCOME
                         </div>
                         <div className="text-xs font-bold text-slate-900 mt-0.5">
                           {active.impactLabel}
