@@ -180,28 +180,29 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
         {/* Top Centered Authority Block */}
         <div className="max-w-4xl mx-auto space-y-7">
           {/* Regional Practice Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200 text-[11px] font-bold tracking-wider uppercase text-[#081b47] shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-white/95 border border-slate-300 text-xs font-mono uppercase tracking-widest text-[#081b47] shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-xs bg-[#081b47]" />
             <span>Dubai Internet City • Riyadh • Doha</span>
           </div>
 
           {/* Monumental Executive Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold text-[#081b47] tracking-tight leading-[1.05]">
+          <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[4.75rem] font-medium text-[#081b47] tracking-tight leading-[1.08]">
             Oracle ERP. Middle East.{" "}
-            <span className="block sm:inline text-[#1e4cd6]">
+            <span className="block sm:inline text-[#1e4cd6] italic font-normal">
               Done right.
             </span>
           </h1>
 
           {/* C-Suite Subcopy */}
-          <p className="text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-sans-clean font-normal">
             End-to-end Oracle Fusion Cloud and E-Business Suite transformation for sovereign entities, conglomerates, and high-growth enterprises across the GCC.
           </p>
 
           {/* High-Contrast Luxury Action Pair */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <button
               onClick={onOpenBookCall}
-              className="group bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-xs sm:text-sm px-8 py-4 rounded-full transition-all duration-200 shadow-xl shadow-blue-950/15 inline-flex items-center gap-2.5 hover:scale-[1.02] active:scale-95"
+              className="group bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider px-7 py-4 rounded-sm transition-colors shadow-xs inline-flex items-center gap-2.5"
             >
               <span>Schedule Executive Briefing</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -209,7 +210,7 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
 
             <Link
               href="/case-studies"
-              className="bg-white/85 hover:bg-white text-[#081b47] font-semibold text-xs sm:text-sm px-8 py-4 rounded-full border border-slate-200/90 transition-all duration-200 backdrop-blur-md shadow-xs"
+              className="bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs uppercase tracking-wider px-6 py-4 rounded-sm border border-slate-300 transition-colors shadow-2xs"
             >
               Explore Case Outcomes
             </Link>
@@ -217,32 +218,32 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
         </div>
 
         {/* Bottom Architectural Credibility Dock */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-left">
-          <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-lg shadow-blue-950/5 hover:border-blue-200 transition-colors">
-            <div className="text-2xl font-extrabold text-[#081b47] tracking-tight">$5B+</div>
-            <div className="text-xs font-bold text-[#1e4cd6] mt-1">Client Revenue Supported</div>
-            <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+          <div className="p-5 rounded-sm bg-white/95 border border-slate-300 shadow-2xs hover:border-[#081b47] transition-colors">
+            <div className="font-editorial text-3xl font-medium text-[#081b47] tracking-tight">$5B+</div>
+            <div className="text-xs font-mono uppercase tracking-wider text-[#081b47] font-semibold mt-1">Client Revenue Supported</div>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans-clean">
               Multi-entity finance &amp; supply chains across GCC
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-lg shadow-blue-950/5 hover:border-blue-200 transition-colors">
-            <div className="text-2xl font-extrabold text-[#081b47] tracking-tight">100%</div>
-            <div className="text-xs font-bold text-[#1e4cd6] mt-1">Oracle-Focused Practice</div>
-            <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+          <div className="p-5 rounded-sm bg-white/95 border border-slate-300 shadow-2xs hover:border-[#081b47] transition-colors">
+            <div className="font-editorial text-3xl font-medium text-[#081b47] tracking-tight">100%</div>
+            <div className="text-xs font-mono uppercase tracking-wider text-[#081b47] font-semibold mt-1">Oracle-Focused Practice</div>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans-clean">
               Dedicated Fusion Cloud, EBS, OIC &amp; Redwood teams
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-lg shadow-blue-950/5 hover:border-blue-200 transition-colors">
-            <div className="text-2xl font-extrabold text-[#081b47] tracking-tight">ZATCA &amp; WPS</div>
-            <div className="text-xs font-bold text-[#1e4cd6] mt-1">GCC Native Compliance</div>
-            <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+          <div className="p-5 rounded-sm bg-white/95 border border-slate-300 shadow-2xs hover:border-[#081b47] transition-colors">
+            <div className="font-editorial text-2xl sm:text-3xl font-medium text-[#081b47] tracking-tight truncate">ZATCA &amp; WPS</div>
+            <div className="text-xs font-mono uppercase tracking-wider text-[#081b47] font-semibold mt-1">GCC Native Compliance</div>
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans-clean">
               Phase 2 XML, UAE Corporate Tax &amp; Saudi GOSI
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-lg shadow-blue-950/5 hover:border-blue-200 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-sm bg-white/95 border border-slate-300 shadow-2xs hover:border-[#081b47] transition-colors flex flex-col justify-between">
             <div className="flex -space-x-2">
               {[
                 { src: "/assets/team/harvey_specter.jpg", alt: "Harvey Specter" },
@@ -253,7 +254,7 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
               ].map((member) => (
                 <div
                   key={member.alt}
-                  className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white shadow-xs"
+                  className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white shadow-2xs"
                 >
                   <Image
                     src={member.src}
@@ -266,8 +267,8 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
               ))}
             </div>
             <div className="mt-2">
-              <div className="text-xs font-bold text-[#1e4cd6]">Senior-Led Delivery</div>
-              <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#081b47] font-semibold">Senior-Led Delivery</div>
+              <p className="text-xs text-slate-600 mt-0.5 leading-snug font-sans-clean">
                 Principal architects from discovery to go-live
               </p>
             </div>

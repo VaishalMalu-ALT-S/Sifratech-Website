@@ -91,13 +91,13 @@ export function BookCallModal({
       onClick={handleReset}
     >
       <div
-        className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-in zoom-in-95 duration-200 overflow-hidden text-left"
+        className="bg-white rounded-sm max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-300 relative animate-in zoom-in-95 duration-200 overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={handleReset}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="absolute top-5 right-5 p-2 rounded-xs text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
@@ -106,19 +106,19 @@ export function BookCallModal({
         {!submitted ? (
           <div>
             <div className="mb-6 space-y-1">
-              <span className="inline-block bg-blue-50 text-[#1e4cd6] border border-blue-200/80 text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1">
-                Executive Discovery Call
+              <span className="text-[10px] font-mono tracking-widest text-[#081b47] uppercase font-bold block mb-1">
+                Executive Consultation // GCC
               </span>
-              <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h3 className="font-editorial text-2xl font-medium text-[#081b47] tracking-tight">
                 Architect Your Oracle Transformation
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 font-normal">
-                Schedule a 30-minute strategic consultation with our GCC Oracle enterprise architects.
+              <p className="text-xs sm:text-sm text-slate-600 font-sans-clean leading-relaxed">
+                Schedule a confidential strategic consultation with our GCC Oracle enterprise architects.
               </p>
             </div>
 
             {error && (
-              <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-xs font-medium border border-red-200">
+              <div className="mb-4 p-3 rounded-xs bg-red-50 text-red-700 text-xs font-mono border border-red-200">
                 {error}
               </div>
             )}
@@ -126,7 +126,7 @@ export function BookCallModal({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Full Name *
                   </label>
                   <input
@@ -135,12 +135,12 @@ export function BookCallModal({
                     placeholder="e.g. Tariq Mansoor"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] font-sans-clean"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Work Email *
                   </label>
                   <input
@@ -149,14 +149,14 @@ export function BookCallModal({
                     placeholder="name@enterprise.ae"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] font-sans-clean"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Company Name *
                   </label>
                   <input
@@ -165,18 +165,18 @@ export function BookCallModal({
                     placeholder="Company or Entity"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] font-sans-clean"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Middle East Region
                   </label>
                   <select
                     value={formData.region}
                     onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] bg-white font-sans-clean"
                   >
                     <option value="UAE">United Arab Emirates (UAE)</option>
                     <option value="KSA">Kingdom of Saudi Arabia (KSA)</option>
@@ -189,13 +189,13 @@ export function BookCallModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Primary Interest / Module
                   </label>
                   <select
                     value={formData.module}
                     onChange={(e) => setFormData({ ...formData, module: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] bg-white font-sans-clean"
                   >
                     <option value="Oracle Fusion Cloud Migration">Oracle Fusion Cloud Migration</option>
                     <option value="Oracle EBS Support & Upgrades">Oracle EBS Support & Upgrades</option>
@@ -209,13 +209,13 @@ export function BookCallModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                     Estimated Timeline
                   </label>
                   <select
                     value={formData.timeline}
                     onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 bg-white"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] bg-white font-sans-clean"
                   >
                     <option value="Immediate (< 1 Month)">Immediate (&lt; 1 Month)</option>
                     <option value="1-3 Months">1 - 3 Months</option>
@@ -226,7 +226,7 @@ export function BookCallModal({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1">
                   Project Notes or Specific Objectives
                 </label>
                 <textarea
@@ -234,7 +234,7 @@ export function BookCallModal({
                   placeholder="Outline key pain points, existing ERP version, or compliance requirements..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xs border border-slate-300 focus:outline-none focus:border-[#081b47] focus:ring-1 focus:ring-[#081b47] font-sans-clean"
                 />
               </div>
 
@@ -242,20 +242,20 @@ export function BookCallModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#081b47] hover:bg-[#1e4cd6] disabled:bg-slate-300 text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="w-full bg-[#081b47] hover:bg-[#0c245e] disabled:bg-slate-300 text-white font-semibold text-xs uppercase tracking-wider py-3.5 rounded-sm transition-colors shadow-2xs flex items-center justify-center"
                 >
-                  {loading ? "Confirming Appointment..." : "Confirm Discovery Session"}
+                  {loading ? "Confirming Briefing..." : "Confirm Strategic Briefing"}
                 </button>
               </div>
             </form>
           </div>
         ) : (
           <div className="py-8 text-center space-y-4">
-            <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-              Discovery Call Confirmed
+            <h3 className="font-editorial text-2xl font-medium text-[#081b47] tracking-tight">
+              Strategic Briefing Confirmed
             </h3>
 
-            <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed font-sans-clean">
               Thank you, <span className="font-semibold text-slate-900">{formData.name}</span>. A senior Oracle solution architect from our{" "}
               <span className="font-semibold text-slate-900">{formData.region}</span> practice has received your request and will reach out to{" "}
               <span className="font-semibold text-slate-900">{formData.email}</span> within 4 business hours with calendar invites and technical scope notes.
@@ -264,7 +264,7 @@ export function BookCallModal({
             <div className="pt-4">
               <button
                 onClick={handleReset}
-                className="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-6 py-2.5 rounded-full transition-colors"
+                className="bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider px-6 py-2.5 rounded-sm transition-colors"
               >
                 Close Window
               </button>

@@ -72,26 +72,27 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about-us" className="py-24 lg:py-28 bg-white relative overflow-hidden">
+    <section id="about-us" className="py-24 lg:py-28 bg-white relative overflow-hidden border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header Split: Eyebrow + Heading (Left) vs Intro Description (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-16">
           <div className="lg:col-span-5 space-y-3.5">
-            <span className="inline-block bg-blue-50 text-[#1e4cd6] border border-blue-200/70 text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full">
-              About Us
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#081b47]">
+              <span className="w-2 h-2 rounded-xs bg-[#081b47]" />
+              <span>Practice Leadership // Sovereign Advisory</span>
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#081b47] tracking-tight leading-[1.15]">
               The Team <br className="hidden sm:block" />
-              Behind the Transformation
+              Behind the Transformation.
             </h2>
           </div>
 
-          <div className="lg:col-span-7 space-y-3.5 text-slate-600 text-xs sm:text-sm leading-relaxed">
-            <p className="font-semibold text-slate-800 text-sm sm:text-[15px]">
-              Sifratech Consulting is a specialist advisory and implementation partner for Oracle Fusion Cloud and Oracle E-Business Suite, helping enterprises modernize core operations with certainty and measurable outcomes.
+          <div className="lg:col-span-7 space-y-3.5 text-slate-600 text-sm leading-relaxed font-sans-clean">
+            <p className="font-semibold text-slate-900 text-base">
+              Sifra Tech is a dedicated Oracle Fusion Cloud and E-Business Suite advisory firm headquartered in Dubai Internet City with sovereign teams in Riyadh and Doha.
             </p>
             <p>
-              We specialize exclusively in the Oracle ecosystem, combining deep platform expertise with extensive industry experience across finance, human capital, supply chain, and performance management. Our senior consultants lead every engagement from discovery to go-live, delivering transparent governance, streamlined execution, and measurable business outcomes.
+              We operate exclusively in the Oracle enterprise ecosystem. Our practice leaders have guided multi-entity ledger consolidations, complex manufacturing supply chains, and sovereign tax compliance across UAE, Saudi Arabia, and Qatar. Every client engagement is steered directly by senior principals from initial architectural discovery to cutover.
             </p>
           </div>
         </div>
@@ -105,7 +106,7 @@ export function AboutSection() {
               className="group cursor-pointer flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
             >
               {/* High-Resolution Portrait Container */}
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 shadow-sm border border-slate-200/80 group-hover:shadow-xl group-hover:shadow-blue-950/10 group-hover:border-blue-300 transition-all duration-300">
+              <div className="relative w-full aspect-[4/5] rounded-sm overflow-hidden bg-slate-100 shadow-2xs border border-slate-300 group-hover:border-[#081b47] transition-all duration-300">
                 <Image
                   src={member.image}
                   alt={member.name}
@@ -114,15 +115,18 @@ export function AboutSection() {
                   className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-2 left-2 right-2 text-[10px] font-mono uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  {member.location}
+                </div>
               </div>
 
               {/* Name & Role */}
               <div className="mt-3.5 space-y-0.5">
-                <h3 className="font-bold text-slate-900 text-xs sm:text-sm tracking-tight group-hover:text-[#1e4cd6] transition-colors">
+                <h3 className="font-editorial text-base font-medium text-slate-900 tracking-tight group-hover:text-[#081b47] transition-colors">
                   {member.name}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-slate-500 font-normal">
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-500">
                   {member.role}
                 </p>
               </div>

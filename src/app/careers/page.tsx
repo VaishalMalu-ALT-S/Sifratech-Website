@@ -81,45 +81,37 @@ export default function CareersPage() {
         />
 
         {/* Benefits Grid */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
+        <section className="py-12 bg-[#fafbfc] border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1e4cd6] flex items-center justify-center">
-                  <Award className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900">Tax-Free Executive Packages</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <div className="p-5 rounded-sm bg-white border border-slate-300 shadow-2xs space-y-2">
+                <span className="font-mono text-xs text-[#081b47] uppercase font-bold block">01 // COMPENSATION</span>
+                <h3 className="font-editorial text-base font-medium text-slate-900">Tax-Free Executive Packages</h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans-clean">
                   Competitive salaries, family health insurance, annual flights, and performance bonuses.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1e4cd6] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900">Flagship GCC Projects</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <div className="p-5 rounded-sm bg-white border border-slate-300 shadow-2xs space-y-2">
+                <span className="font-mono text-xs text-[#081b47] uppercase font-bold block">02 // ENGAGEMENTS</span>
+                <h3 className="font-editorial text-base font-medium text-slate-900">Flagship GCC Projects</h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans-clean">
                   Deploy complex architectures for multi-billion-dollar conglomerates and sovereign entities.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1e4cd6] flex items-center justify-center">
-                  <Users className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900">Peer Architecture Level</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <div className="p-5 rounded-sm bg-white border border-slate-300 shadow-2xs space-y-2">
+                <span className="font-mono text-xs text-[#081b47] uppercase font-bold block">03 // AUTONOMY</span>
+                <h3 className="font-editorial text-base font-medium text-slate-900">Peer Architecture Level</h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans-clean">
                   Collaborate directly with veteran Oracle architects — zero bureaucracy, pure technical excellence.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1e4cd6] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900">GCC Mobility Hubs</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              <div className="p-5 rounded-sm bg-white border border-slate-300 shadow-2xs space-y-2">
+                <span className="font-mono text-xs text-[#081b47] uppercase font-bold block">04 // MOBILITY</span>
+                <h3 className="font-editorial text-base font-medium text-slate-900">GCC Mobility Hubs</h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans-clean">
                   Opportunities across our regional offices in Dubai, Riyadh, and Doha with full relocation support.
                 </p>
               </div>
@@ -131,13 +123,13 @@ export default function CareersPage() {
         <section id="roles" className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <span className="text-xs font-bold text-[#1e4cd6] uppercase tracking-wider">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#081b47] block">
                 Current Opportunities
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#081b47] tracking-tight mt-1">
                 Open Consulting &amp; Engineering Roles
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2">
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 font-sans-clean">
                 Filter by practice area or submit an open inquiry for our leadership talent pool.
               </p>
             </div>
@@ -148,10 +140,10 @@ export default function CareersPage() {
                 <button
                   key={dept}
                   onClick={() => setActiveDepartment(dept)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xs text-xs font-mono uppercase tracking-wider transition-colors ${
                     activeDepartment === dept
-                      ? "bg-[#081b47] text-white shadow-xs"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      ? "bg-[#081b47] text-white font-semibold shadow-xs"
+                      : "bg-white text-slate-600 border border-slate-300 hover:border-slate-400"
                   }`}
                 >
                   {dept}

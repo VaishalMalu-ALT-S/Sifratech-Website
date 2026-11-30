@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -67,7 +63,7 @@
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
@@ -78,37 +74,22 @@
   animation-play-state: paused;
 }
 
-/* Glassmorphism helpers */
-.glass-panel-dark {
-  background: rgba(8, 27, 71, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.glass-panel-light {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-}
-
 /* Standardized Design System Component Utilities */
 @layer components {
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/90 text-[#1e4cd6] border border-blue-200/80 text-[11px] font-bold tracking-wider uppercase backdrop-blur-xs;
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-white text-[#081b47] border border-slate-300 text-[10px] font-mono uppercase tracking-widest shadow-2xs;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#081b47] hover:bg-[#1e4cd6] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-md shadow-blue-950/15 hover:shadow-lg hover:shadow-blue-900/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#081b47] hover:bg-[#0c245e] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-[#081b47] border border-slate-200 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-xs hover:border-blue-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1e4cd6] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/35 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#1e4cd6] hover:bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 }
 

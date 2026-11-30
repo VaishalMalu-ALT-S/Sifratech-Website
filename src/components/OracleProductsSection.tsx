@@ -264,40 +264,30 @@ export function OracleProductsSection({
   ];
 
   return (
-    <section id="what-we-offer" className="py-24 lg:py-28 bg-white relative overflow-hidden">
-      {/* Subtle 090 Stippled Blue Wave Background */}
-      <div className="absolute inset-0 pointer-events-none opacity-40">
-        <Image
-          src="/assets/090/bg_0925.jpg"
-          alt="Ambient texture"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </div>
-
+    <section id="what-we-offer" className="py-24 lg:py-28 bg-white relative overflow-hidden border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header + Segmented Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-2xl">
-            <span className="inline-block bg-blue-50 text-[#1e4cd6] border border-blue-200/70 text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full">
-              Oracle Cloud & EBS Suite
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Oracle Products & Module Expertise.
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#081b47]">
+              <span className="w-2 h-2 rounded-xs bg-[#081b47]" />
+              <span>Practice Portfolio // Oracle Cloud & EBS Suite</span>
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#081b47] tracking-tight leading-[1.15]">
+              Oracle Products &amp; Module Expertise.
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Modern, scalable Oracle Fusion Cloud and E-Business Suite modules tailored for GCC enterprise finance, supply chain, workforce, and analytics.
+            <p className="text-sm text-slate-600 leading-relaxed font-sans-clean">
+              Sovereign, enterprise-grade Oracle Fusion Cloud and E-Business Suite implementations tailored for GCC finance, supply chain, workforce, and analytics.
             </p>
           </div>
 
-          {/* Interactive Segmented Tabs */}
-          <div className="inline-flex p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-inner self-start lg:self-auto select-none shrink-0">
+          {/* Clean Architectural Segmented Tabs */}
+          <div className="inline-flex p-1 rounded-sm bg-slate-100 border border-slate-300 self-start lg:self-auto select-none shrink-0">
             <button
               onClick={() => setActiveTab("products")}
-              className={`text-xs sm:text-sm font-semibold px-6 py-2 rounded-full transition-all duration-300 ${
+              className={`text-xs font-mono uppercase tracking-wider px-5 py-2 rounded-xs transition-colors ${
                 activeTab === "products"
-                  ? "bg-[#081b47] text-white shadow-md shadow-blue-950/20"
+                  ? "bg-[#081b47] text-white font-semibold shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -305,9 +295,9 @@ export function OracleProductsSection({
             </button>
             <button
               onClick={() => setActiveTab("expertise")}
-              className={`text-xs sm:text-sm font-semibold px-6 py-2 rounded-full transition-all duration-300 ${
+              className={`text-xs font-mono uppercase tracking-wider px-5 py-2 rounded-xs transition-colors ${
                 activeTab === "expertise"
-                  ? "bg-[#081b47] text-white shadow-md shadow-blue-950/20"
+                  ? "bg-[#081b47] text-white font-semibold shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -316,38 +306,31 @@ export function OracleProductsSection({
           </div>
         </div>
 
-        {/* TAB 1: Modern Light Enterprise Bento Grid with Authentic 3D Visuals */}
+        {/* TAB 1: Modern Light Enterprise Bento Grid */}
         {activeTab === "products" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* LEFT 8 COLUMNS: Featured Financials + Core Modules */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Featured Wide Card: Oracle Financials with 090 Glass Ribbon & 3D Finance Render */}
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Featured Wide Card: Oracle Financials */}
               <div
                 onClick={() => onSelectProduct(products.financials)}
-                className="sm:col-span-2 group relative rounded-3xl p-6 sm:p-8 overflow-hidden cursor-pointer bg-[#f2f7ff] border border-blue-200/80 shadow-sm hover:shadow-xl hover:shadow-blue-900/10 hover:border-blue-300 transition-all duration-300 hover:-translate-y-0.5 flex flex-col sm:flex-row items-center justify-between gap-6"
+                className="sm:col-span-2 group relative rounded-sm p-6 sm:p-8 overflow-hidden cursor-pointer bg-[#f8fafd] border border-slate-300 shadow-2xs hover:border-[#081b47] transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-6"
               >
-                <Image
-                  src="/assets/090/shutterstock_2383785075.jpg"
-                  alt="Financials Glass Backdrop"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 700px"
-                  className="object-cover opacity-45 pointer-events-none"
-                />
                 <div className="space-y-3 max-w-md relative z-10">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-blue-200/60 text-[11px] font-semibold text-[#1e4cd6] shadow-xs">
-                    <span>Core Financial Suite</span>
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xs bg-white border border-slate-200 text-[10px] font-mono uppercase tracking-wider text-[#081b47] font-semibold">
+                    <span>FLAGSHIP PRACTICE // CORE FINANCIALS</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  <h3 className="font-editorial text-2xl sm:text-3xl font-medium text-[#081b47] tracking-tight">
                     {products.financials.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans-clean">
                     {products.financials.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {["GL & AP/AR", "Fixed Assets", "ZATCA Phase 2", "UAE FTA Tax"].map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/80 text-slate-700 border border-blue-100"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-xs bg-white text-slate-700 border border-slate-200"
                       >
                         {tag}
                       </span>
@@ -356,21 +339,21 @@ export function OracleProductsSection({
                   <Link
                     href={`/what-we-offer/${products.financials.slug}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="pt-2 inline-flex items-center gap-2 text-xs font-bold text-[#081b47] group-hover:text-[#1e4cd6] transition-colors"
+                    className="pt-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#081b47] group-hover:text-[#1e4cd6] transition-colors"
                   >
                     <span>Explore Financials Architecture</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
 
-                {/* 3D Finance Asset */}
-                <div className="relative w-44 h-48 sm:w-52 sm:h-56 shrink-0 group-hover:scale-105 transition-transform duration-500">
+                {/* Finance Graphic */}
+                <div className="relative w-40 h-44 sm:w-48 sm:h-52 shrink-0 group-hover:scale-105 transition-transform duration-500">
                   <Image
                     src="/assets/cards/finance.png"
-                    alt="Oracle Financials 3D Analytics"
+                    alt="Oracle Financials Analytics"
                     fill
                     sizes="220px"
-                    className="object-contain drop-shadow-xl"
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -405,33 +388,35 @@ export function OracleProductsSection({
                 <div
                   key={product.id}
                   onClick={() => onSelectProduct(product)}
-                  className="group rounded-3xl p-6 bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-blue-950/5 hover:border-blue-300 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between gap-5"
+                  className="group rounded-sm p-6 bg-white border border-slate-300 shadow-2xs hover:border-[#081b47] transition-all duration-300 cursor-pointer flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3.5">
-                    {/* Top Row: Floating 3D Icon + Practice Badge */}
+                    {/* Top Row: Icon + Badge */}
                     <div className="flex items-center justify-between gap-2">
-                      {product.icon}
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-50 group-hover:text-[#1e4cd6] transition-colors">
+                      <div className="text-[#081b47]">
+                        {product.icon}
+                      </div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-xs bg-slate-100 text-slate-700 border border-slate-200">
                         {badge}
                       </span>
                     </div>
 
-                    {/* Title & Humanized Outcome Copy */}
+                    {/* Title & Outcome Copy */}
                     <div className="space-y-1.5">
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight group-hover:text-[#081b47]">
+                      <h3 className="font-editorial text-lg font-medium text-slate-900 tracking-tight group-hover:text-[#081b47]">
                         {product.title}
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-slate-600 leading-relaxed font-sans-clean line-clamp-2">
                         {product.subtitle}
                       </p>
                     </div>
 
-                    {/* Clean Capability Pills */}
+                    {/* Clean Capability Tags */}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {product.modules.map((mod) => (
                         <span
                           key={mod}
-                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200/70"
+                          className="text-[10px] font-mono px-2 py-0.5 rounded-xs bg-slate-50 text-slate-600 border border-slate-200"
                         >
                           {mod}
                         </span>
@@ -439,10 +424,10 @@ export function OracleProductsSection({
                     </div>
                   </div>
 
-                  {/* Humanized Practice Lead Footer */}
-                  <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                  {/* Practice Lead Footer */}
+                  <div className="pt-3.5 border-t border-slate-200 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="relative w-6 h-6 rounded-full overflow-hidden border border-slate-200 shrink-0">
+                      <div className="relative w-6 h-6 rounded-full overflow-hidden border border-slate-300 shrink-0">
                         <Image
                           src={leadImage}
                           alt={leadName}
@@ -451,15 +436,15 @@ export function OracleProductsSection({
                           className="object-cover object-top"
                         />
                       </div>
-                      <span className="text-[11px] font-medium text-slate-500 truncate">
-                        Lead: <strong className="text-slate-800">{leadName}</strong>
+                      <span className="text-[11px] font-mono text-slate-500 truncate">
+                        Lead: <strong className="text-slate-800 font-semibold">{leadName}</strong>
                       </span>
                     </div>
 
                     <Link
                       href={`/what-we-offer/${product.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e4cd6] hover:text-[#081b47] shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#081b47] hover:text-[#1e4cd6] shrink-0"
                     >
                       <span>Details</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -469,43 +454,32 @@ export function OracleProductsSection({
               ))}
             </div>
 
-            {/* RIGHT 4 COLUMNS: Tall Feature Card (Reports & Analytics) + VBCS & Redwood */}
-            <div className="lg:col-span-4 flex flex-col gap-5">
-              {/* Tall Reports & Analytics Showcase Card */}
+            {/* RIGHT 4 COLUMNS: Tall Feature Card (Reports & Analytics) */}
+            <div className="lg:col-span-4 flex flex-col gap-6">
               <div
                 onClick={() => onSelectProduct(products.reports)}
-                className="group relative flex-1 rounded-3xl p-6 sm:p-7 overflow-hidden cursor-pointer bg-gradient-to-b from-[#081c4a] via-[#061538] to-[#040d24] text-white border border-blue-500/25 shadow-xl shadow-blue-950/15 hover:shadow-2xl hover:border-blue-400/50 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative flex-1 rounded-sm p-6 sm:p-7 overflow-hidden cursor-pointer bg-[#081b47] text-white border border-slate-800 shadow-md transition-all duration-300 flex flex-col justify-between"
               >
-                <Image
-                  src="/assets/090/shutterstock_2709334863.jpg"
-                  alt="Analytics 3D Backdrop"
-                  fill
-                  sizes="400px"
-                  className="object-cover opacity-30 mix-blend-screen pointer-events-none"
-                />
-                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
-
-                <div className="relative z-10 space-y-3">
-                  <span className="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-[11px] font-semibold text-sky-200">
-                    Real-Time Intelligence
-                  </span>
-                  <h3 className="text-xl font-extrabold text-white tracking-tight">
+                <div className="space-y-3">
+                  <div className="inline-block px-2.5 py-1 rounded-xs bg-white/10 border border-white/20 text-[10px] font-mono uppercase tracking-wider text-sky-200">
+                    REAL-TIME INTELLIGENCE
+                  </div>
+                  <h3 className="font-editorial text-2xl font-medium text-white tracking-tight">
                     {products.reports.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {products.reports.subtitle}. Bilingual IFRS reporting & executive liquidity insights.
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans-clean">
+                    {products.reports.subtitle}. Bilingual IFRS reporting &amp; executive liquidity insights.
                   </p>
                 </div>
 
-                {/* 3D AI/Analytics Cube Visual */}
-                <div className="relative z-10 my-6 flex items-center justify-center">
-                  <div className="relative w-44 h-44 group-hover:scale-105 transition-transform duration-500">
+                <div className="my-6 flex items-center justify-center">
+                  <div className="relative w-36 h-36 group-hover:scale-105 transition-transform duration-500">
                     <Image
                       src="/assets/ai/ai-cube.png"
-                      alt="Oracle Analytics & BI Cube"
+                      alt="Oracle Analytics & BI"
                       fill
-                      sizes="180px"
-                      className="object-contain drop-shadow-[0_16px_32px_rgba(56,189,248,0.28)]"
+                      sizes="150px"
+                      className="object-contain"
                     />
                   </div>
                 </div>
@@ -513,9 +487,9 @@ export function OracleProductsSection({
                 <Link
                   href={`/what-we-offer/${products.reports.slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-sky-300 group-hover:text-white transition-colors"
+                  className="pt-4 border-t border-white/15 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-sky-300 group-hover:text-white transition-colors"
                 >
-                  <span>Explore OTBI & Power BI</span>
+                  <span>Explore OTBI &amp; Power BI</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -523,21 +497,21 @@ export function OracleProductsSection({
               {/* VBCS & Redwood Card */}
               <div
                 onClick={() => onSelectProduct(products.vbcs)}
-                className="group rounded-3xl p-6 bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-blue-950/5 hover:border-blue-300 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between gap-4"
+                className="group rounded-sm p-6 bg-white border border-slate-300 shadow-2xs hover:border-[#081b47] transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    {products.vbcs.icon}
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 group-hover:bg-blue-50 group-hover:text-[#1e4cd6] transition-colors">
+                    <div className="text-[#081b47]">{products.vbcs.icon}</div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-xs bg-slate-100 text-slate-700 border border-slate-200">
                       Redwood UX
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
-                    <h3 className="text-base font-bold text-slate-900 tracking-tight">
+                    <h3 className="font-editorial text-lg font-medium text-slate-900 tracking-tight group-hover:text-[#081b47]">
                       {products.vbcs.title}
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed font-sans-clean">
                       {products.vbcs.subtitle}
                     </p>
                   </div>
@@ -546,7 +520,7 @@ export function OracleProductsSection({
                     {products.vbcs.modules.map((mod) => (
                       <span
                         key={mod}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200/70"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-xs bg-slate-50 text-slate-600 border border-slate-200"
                       >
                         {mod}
                       </span>
@@ -557,7 +531,7 @@ export function OracleProductsSection({
                 <Link
                   href={`/what-we-offer/${products.vbcs.slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1e4cd6] hover:text-[#081b47] transition-colors"
+                  className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#081b47] hover:text-[#1e4cd6] transition-colors"
                 >
                   <span>Explore Redwood Extensions</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

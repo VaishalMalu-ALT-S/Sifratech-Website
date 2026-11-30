@@ -91,7 +91,7 @@ export default function IndustriesOverviewPage() {
               {industries.map((ind) => (
                 <article
                   key={ind.id}
-                  className="border border-slate-200 rounded-xl overflow-hidden bg-white hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group shadow-xs"
+                  className="border border-slate-300 rounded-sm overflow-hidden bg-white hover:border-[#081b47] transition-all duration-300 flex flex-col justify-between group shadow-2xs"
                 >
                   {/* Photo Header */}
                   <div className="relative h-56 w-full overflow-hidden bg-slate-900">

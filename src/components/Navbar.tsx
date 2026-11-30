@@ -178,19 +178,19 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
                     {/* Mega Dropdown Panel */}
                     {isDropdownOpen && (
                       <div className="absolute top-full -left-4 w-84 pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-3 space-y-1">
+                        <div className="bg-white rounded-xs shadow-lg border border-slate-300 p-2 space-y-1">
                           {item.subItems.map((sub, sIdx) => (
                             <Link
                               key={sIdx}
                               href={sub.href}
                               onClick={() => setOpenDropdown(null)}
-                              className="group block p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                              className="group block p-2.5 rounded-xs hover:bg-slate-50 transition-colors"
                             >
-                              <div className="text-xs font-bold text-[#081b47] group-hover:text-[#1e4cd6] flex items-center justify-between">
+                              <div className="text-xs font-semibold text-[#081b47] group-hover:text-[#1e4cd6] flex items-center justify-between font-mono uppercase tracking-wider">
                                 <span>{sub.title}</span>
                                 <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#1e4cd6]" />
                               </div>
-                              <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                              <p className="text-[11px] text-slate-500 mt-0.5 leading-snug font-sans-clean normal-case">
                                 {sub.desc}
                               </p>
                             </Link>
@@ -223,7 +223,7 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
           <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={handleBookClick}
-              className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs tracking-wide px-5 py-2.5 rounded-full transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              className="bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-sm transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47]"
             >
               Book a Call
             </button>
@@ -233,13 +233,13 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
           <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={handleBookClick}
-              className="sm:hidden bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-[11px] px-3.5 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="sm:hidden bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-sm transition-colors"
             >
               Book Call
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="p-2 rounded-sm text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -251,29 +251,29 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-xl px-4 pt-4 pb-6 space-y-3 animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden bg-white border-b border-slate-300 shadow-xl px-4 pt-4 pb-6 space-y-3 animate-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col space-y-1">
             {navItems.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link)}
-                className="text-sm font-semibold px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-[#081b47] transition-colors"
+                className="text-xs font-mono uppercase tracking-wider px-4 py-2.5 rounded-xs text-slate-700 hover:bg-slate-100 hover:text-[#081b47] transition-colors"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 handleBookClick();
               }}
-              className="w-full bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-xs py-3 rounded-full transition-colors shadow-md shadow-blue-950/15"
+              className="w-full bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider py-3 rounded-sm transition-colors shadow-xs"
             >
-              Book a Discovery Call
+              Book Executive Briefing
             </button>
           </div>
         </div>

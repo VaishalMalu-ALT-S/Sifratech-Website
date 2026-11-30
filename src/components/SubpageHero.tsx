@@ -86,7 +86,7 @@ export function SubpageHero({
             {ctaText && onCtaClick && (
               <button
                 onClick={onCtaClick}
-                className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs tracking-wide px-7 py-3.5 rounded-full transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-95 inline-flex items-center gap-2.5"
+                className="bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm transition-colors shadow-xs inline-flex items-center gap-2.5"
               >
                 <span>{ctaText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -95,7 +95,7 @@ export function SubpageHero({
             {secondaryCtaText && secondaryCtaHref && (
               <Link
                 href={secondaryCtaHref}
-                className="bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs tracking-wide px-6 py-3.5 rounded-full border border-slate-200/90 transition-colors shadow-xs"
+                className="bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs uppercase tracking-wider px-5 py-3.5 rounded-sm border border-slate-300 transition-colors shadow-2xs"
               >
                 {secondaryCtaText}
               </Link>

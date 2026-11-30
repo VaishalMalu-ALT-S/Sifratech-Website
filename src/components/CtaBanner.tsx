@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, Clock, MapPin } from "lucide-react";
 
 interface CtaBannerProps {
   onOpenBookCall: () => void;
@@ -10,53 +10,60 @@ interface CtaBannerProps {
 
 export function CtaBanner({ onOpenBookCall }: CtaBannerProps) {
   return (
-    <section className="py-16 bg-white relative overflow-hidden">
+    <section className="py-20 bg-white relative overflow-hidden border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden bg-[#eef4ff] border border-blue-200/70 shadow-sm p-8 sm:p-12 lg:p-14">
-          {/* 090 Soft Frosted Glass Ribbons Backdrop */}
-          <Image
-            src="/assets/090/shutterstock_2383785075.jpg"
-            alt="Enterprise Glass Backdrop"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-50 pointer-events-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#eef4ff]/90 via-[#f4f8ff]/65 to-transparent pointer-events-none" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative rounded-sm overflow-hidden bg-[#081b47] text-white border border-slate-800 p-8 sm:p-12 lg:p-14 shadow-md">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-8 space-y-4">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Ready to architect <br className="hidden sm:block" />
-                your enterprise future ?
+            <div className="lg:col-span-8 space-y-5">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-300">
+                <span className="w-2 h-2 rounded-xs bg-sky-400" />
+                <span>Executive Engagement Desk // GCC</span>
+              </div>
+
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-medium text-white tracking-tight leading-[1.15]">
+                Ready to architect your enterprise transformation?
               </h2>
 
-              <p className="text-xs sm:text-sm text-slate-600 max-w-lg font-normal leading-relaxed">
-                Book a technical discovery session with our Oracle specialists to discuss your implementation or upgrade strategy.
+              <p className="text-sm text-slate-300 max-w-xl font-sans-clean leading-relaxed">
+                Connect directly with our Principal Architects in Dubai, Riyadh, or Doha for an initial architecture audit, migration feasibility review, or ZATCA/WPS compliance scoping.
               </p>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <button
                   onClick={onOpenBookCall}
-                  className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all duration-200 flex items-center gap-2 group shadow-md shadow-blue-950/15 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="bg-white hover:bg-slate-100 text-[#081b47] font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm transition-colors shadow-xs inline-flex items-center gap-2.5"
                 >
-                  <span>Book a Discovery Call</span>
-                  <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </div>
+                  <span>Book Executive Briefing</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
+                <span className="text-xs font-mono text-slate-400">
+                  NDA-governed • Direct Partner consultation
+                </span>
               </div>
             </div>
 
-            {/* Right Graphic: 3D Cylinder with Circular Arrows */}
-            <div className="lg:col-span-4 flex items-center justify-center">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56">
-                <Image
-                  src="/assets/cta/cylinder-arrows.png"
-                  alt="Enterprise Architecture 3D Cylinder"
-                  fill
-                  className="object-contain"
-                />
+            {/* Right Information Ledger */}
+            <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-10 space-y-4 font-mono text-xs text-slate-300">
+              <div className="space-y-1">
+                <div className="text-white font-semibold uppercase tracking-wider">
+                  Regional Desks
+                </div>
+                <div className="text-slate-400 text-[11px] leading-relaxed">
+                  Dubai Internet City, Building 14 <br />
+                  King Fahd Road, Riyadh <br />
+                  West Bay Financial District, Doha
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-white/10 space-y-1">
+                <div className="text-white font-semibold uppercase tracking-wider">
+                  Engagement Protocol
+                </div>
+                <div className="text-slate-400 text-[11px]">
+                  Response within 4 business hours <br />
+                  Direct principal architect alignment
+                </div>
               </div>
             </div>
           </div>

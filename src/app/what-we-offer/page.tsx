@@ -100,7 +100,7 @@ export default function WhatWeOfferPage() {
               {productList.map((prod, idx) => (
                 <div
                   key={prod.id}
-                  className="border border-slate-200 rounded-xl p-6 sm:p-7 bg-[#fbfcfd] hover:bg-white hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group shadow-xs"
+                  className="border border-slate-300 rounded-sm p-6 sm:p-7 bg-white hover:border-[#081b47] transition-all duration-300 flex flex-col justify-between group shadow-2xs"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">

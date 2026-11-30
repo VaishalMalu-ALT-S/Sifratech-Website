@@ -102,10 +102,10 @@ export default function CaseStudiesOverviewPage() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xs text-xs font-mono uppercase tracking-wider transition-colors ${
                     selectedTag === tag
-                      ? "bg-[#081b47] text-white"
-                      : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300"
+                      ? "bg-[#081b47] text-white font-semibold"
+                      : "bg-white text-slate-600 border border-slate-300 hover:border-slate-400"
                   }`}
                 >
                   {tag}
@@ -113,7 +113,7 @@ export default function CaseStudiesOverviewPage() {
               ))}
             </div>
 
-            <span className="text-xs font-mono text-slate-500">
+            <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">
               Showing {filteredCases.length} verified dossiers
             </span>
           </div>
@@ -122,11 +122,11 @@ export default function CaseStudiesOverviewPage() {
         {/* Dossiers Grid */}
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {filteredCases.map((cs) => (
                 <article
                   key={cs.id}
-                  className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group shadow-xs"
+                  className="border border-slate-300 rounded-sm overflow-hidden bg-white hover:border-[#081b47] transition-all duration-300 flex flex-col justify-between group shadow-2xs"
                 >
                   {/* Photo Header */}
                   <div className="relative h-64 w-full bg-slate-900 overflow-hidden">

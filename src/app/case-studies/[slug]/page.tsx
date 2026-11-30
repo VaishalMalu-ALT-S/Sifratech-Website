@@ -87,7 +87,7 @@ export default function CaseStudyDetailPage() {
           secondaryCtaHref="/case-studies"
         />
 
-        {/* Executive Factsheet Ledger Strip (No generic floating bubbly cards) */}
+        {/* Executive Factsheet Ledger Strip */}
         <section className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 py-6">
@@ -143,14 +143,14 @@ export default function CaseStudyDetailPage() {
         </section>
 
         {/* Core Case Dossier Body */}
-        <section className="py-16 sm:py-20 bg-white">
+        <section className="py-16 sm:py-20 bg-[#fafbfc]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left Column: Narrative, Architecture, & Timeline */}
               <div className="lg:col-span-8 space-y-14">
                 {/* Media Showcase: Documentary-grade Presentation */}
                 <div className="space-y-3">
-                  <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[16/9] w-full border border-slate-200/90 shadow-md">
+                  <div className="relative rounded-xs overflow-hidden bg-slate-950 aspect-[16/9] w-full border border-slate-300 shadow-sm">
                     {cs.videoUrl && !videoError ? (
                       <video
                         ref={videoRef}
@@ -173,11 +173,11 @@ export default function CaseStudyDetailPage() {
                       />
                     )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/40 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none" />
 
-                    {/* Subtle Player Top Header */}
+                    {/* Documentary Header Bar */}
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 text-white">
-                      <div className="text-[11px] font-mono tracking-wide uppercase px-3 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-white/90">
+                      <div className="text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-xs bg-black/70 backdrop-blur-xs border border-white/20 text-white/95">
                         {cs.videoBadge}
                       </div>
 
@@ -186,7 +186,7 @@ export default function CaseStudyDetailPage() {
                           <button
                             type="button"
                             onClick={togglePlay}
-                            className="w-7 h-7 rounded-md bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-colors"
+                            className="w-7 h-7 rounded-xs bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/20 transition-colors"
                             aria-label={isPlaying ? "Pause" : "Play"}
                           >
                             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
@@ -194,7 +194,7 @@ export default function CaseStudyDetailPage() {
                           <button
                             type="button"
                             onClick={toggleMute}
-                            className="w-7 h-7 rounded-md bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-colors"
+                            className="w-7 h-7 rounded-xs bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/20 transition-colors"
                             aria-label={isMuted ? "Unmute" : "Mute"}
                           >
                             {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -232,11 +232,11 @@ export default function CaseStudyDetailPage() {
                   </p>
 
                   {/* High-Impact Pull Quote */}
-                  <div className="my-6 p-6 sm:p-8 bg-[#f8fafc] border-l-3 border-[#081b47] rounded-r-xl space-y-2">
+                  <div className="my-6 p-6 sm:p-8 bg-white border-l-4 border-[#081b47] border border-slate-200 rounded-xs space-y-2">
                     <p className="font-editorial text-base sm:text-lg text-slate-800 italic leading-relaxed">
                       &ldquo;{cs.quote}&rdquo;
                     </p>
-                    <div className="text-xs font-semibold text-[#081b47]">
+                    <div className="text-xs font-semibold text-[#081b47] font-mono uppercase tracking-wider">
                       {cs.leadName} <span className="font-normal text-slate-500">— {cs.leadRole}</span>
                     </div>
                   </div>
@@ -259,13 +259,13 @@ export default function CaseStudyDetailPage() {
                   </p>
 
                   {/* Clean Hairline Architecture Grid */}
-                  <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-200 bg-white shadow-xs">
-                    <div className="bg-slate-50/80 px-5 py-3 text-xs font-mono uppercase tracking-wider text-slate-600 font-semibold">
+                  <div className="border border-slate-300 rounded-xs overflow-hidden divide-y divide-slate-200 bg-white shadow-2xs">
+                    <div className="bg-slate-100/90 px-5 py-3 text-xs font-mono uppercase tracking-wider text-slate-700 font-semibold border-b border-slate-200">
                       Production Architecture Specifications
                     </div>
                     {cs.architecture.map((item, idx) => (
-                      <div key={idx} className="p-4 sm:px-5 flex items-start gap-3 text-xs sm:text-sm text-slate-800">
-                        <span className="w-5 h-5 rounded-full bg-slate-100 text-[#081b47] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <div key={idx} className="p-4 sm:px-5 flex items-start gap-3.5 text-xs sm:text-sm text-slate-800">
+                        <span className="w-5 h-5 rounded-xs bg-slate-100 text-[#081b47] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 border border-slate-200">
                           {idx + 1}
                         </span>
                         <span className="leading-snug">{item}</span>
@@ -290,20 +290,20 @@ export default function CaseStudyDetailPage() {
                     {cs.timelinePhases.map((phase, idx) => (
                       <div
                         key={idx}
-                        className="p-5 rounded-xl border border-slate-200 bg-[#fbfcfd] space-y-2.5"
+                        className="p-5 rounded-xs border border-slate-300 bg-white space-y-2.5 shadow-2xs"
                       >
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
-                          <span className="text-xs font-bold text-[#081b47]">
+                        <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                          <span className="text-xs font-bold text-[#081b47] uppercase font-mono">
                             {phase.phase}
                           </span>
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#1e4cd6] bg-blue-50 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#081b47] bg-slate-100 px-2 py-0.5 border border-slate-200 rounded-xs">
                             {phase.duration}
                           </span>
                         </div>
                         <ul className="space-y-1.5 text-xs text-slate-600">
                           {phase.activities.map((act, aIdx) => (
                             <li key={aIdx} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 mt-1.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-xs bg-[#081b47] mt-1.5 shrink-0" />
                               <span className="leading-snug">{act}</span>
                             </li>
                           ))}
@@ -317,7 +317,7 @@ export default function CaseStudyDetailPage() {
               {/* Right Column: Verified Audit Ledger & Consultation Desk */}
               <div className="lg:col-span-4 space-y-8 sticky top-28">
                 {/* Verified Transformation Ledger */}
-                <div className="border border-slate-200 rounded-2xl p-6 sm:p-7 bg-[#fbfcfd] shadow-xs space-y-6">
+                <div className="border border-slate-300 rounded-xs p-6 sm:p-7 bg-white shadow-xs space-y-6">
                   <div className="border-b border-slate-200 pb-3">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 block">
                       Audited Impact
@@ -327,15 +327,15 @@ export default function CaseStudyDetailPage() {
                     </h3>
                   </div>
 
-                  <div className="divide-y divide-slate-200/80 space-y-3">
+                  <div className="divide-y divide-slate-200 space-y-3">
                     {cs.outcomes.map((out, idx) => (
                       <div key={idx} className="pt-3 first:pt-0">
                         <div className="flex items-baseline justify-between">
                           <span className="font-editorial text-2xl font-bold text-[#081b47]">
                             {out.metric}
                           </span>
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                            Verified
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-xs">
+                            Audited
                           </span>
                         </div>
                         <div className="text-xs font-semibold text-slate-900 mt-0.5">
@@ -351,7 +351,7 @@ export default function CaseStudyDetailPage() {
                   <div className="pt-3 border-t border-slate-200">
                     <button
                       onClick={() => handleOpenBook(`Architecture Walkthrough: ${cs.title}`)}
-                      className="w-full bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs tracking-wide py-3.5 rounded-full transition-all duration-200 shadow-sm"
+                      className="w-full bg-[#081b47] hover:bg-[#0c245e] text-white font-semibold text-xs uppercase tracking-wider py-3.5 rounded-sm transition-colors shadow-2xs"
                     >
                       Schedule Technical Briefing
                     </button>
@@ -361,8 +361,8 @@ export default function CaseStudyDetailPage() {
                   </div>
                 </div>
 
-                {/* Editorial Case Navigation (Hairline style) */}
-                <div className="border border-slate-200 rounded-2xl p-5 bg-white space-y-3">
+                {/* Editorial Case Navigation */}
+                <div className="border border-slate-300 rounded-xs p-5 bg-white space-y-3 shadow-2xs">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 block">
                     Regional Dossier Archive
                   </span>
@@ -370,7 +370,7 @@ export default function CaseStudyDetailPage() {
                   <div className="space-y-2">
                     <Link
                       href={`/case-studies/${prevCase.slug}`}
-                      className="block p-3 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition-colors group"
+                      className="block p-3 rounded-xs border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-colors group"
                     >
                       <div className="text-[10px] font-mono text-slate-500 uppercase flex items-center gap-1">
                         <ArrowLeft className="w-3 h-3" />
@@ -383,7 +383,7 @@ export default function CaseStudyDetailPage() {
 
                     <Link
                       href={`/case-studies/${nextCase.slug}`}
-                      className="block p-3 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition-colors group"
+                      className="block p-3 rounded-xs border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-colors group"
                     >
                       <div className="text-[10px] font-mono text-slate-500 uppercase flex items-center justify-end gap-1">
                         <span>Next Engagement</span>

@@ -99,7 +99,7 @@ export default function InsightsPage() {
               {filteredArticles.map((article) => (
                 <article
                   key={article.id}
-                  className="border border-slate-200 rounded-xl bg-white hover:border-slate-300 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group shadow-xs"
+                  className="border border-slate-300 rounded-sm bg-white hover:border-[#081b47] transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group shadow-2xs"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-[11px] font-mono border-b border-slate-100 pb-3">
