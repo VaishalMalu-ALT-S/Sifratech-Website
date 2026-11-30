@@ -77,19 +77,19 @@
 /* Standardized Design System Component Utilities */
 @layer components {
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-white text-[#081b47] border border-slate-300 text-[10px] font-mono uppercase tracking-widest shadow-2xs;
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded bg-white text-[#081b47] border border-slate-300 text-[10px] font-mono uppercase tracking-widest shadow-sm;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#081b47] hover:bg-[#0c245e] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#081b47] hover:bg-[#0c245e] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#1e4cd6] hover:bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#1e4cd6] hover:bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081b47];
   }
 }
 

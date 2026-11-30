@@ -32,6 +32,13 @@ const config: Config = {
         display: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         editorial: ["Charter", "Bitstream Charter", "Sitka Text", "Cambria", "Georgia", "serif"],
       },
+      borderRadius: {
+        xs: "2px",
+      },
+      boxShadow: {
+        "2xs": "0 1px 2px 0 rgba(0, 0, 0, 0.03)",
+        xs: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+      },
       animation: {
         "marquee": "marquee 28s linear infinite",
         "marquee-reverse": "marquee-reverse 28s linear infinite",
