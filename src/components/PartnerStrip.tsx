@@ -13,9 +13,9 @@ export function PartnerStrip() {
   ];
 
   return (
-    <div className="w-full bg-[#071d57] border-y border-blue-500/20 py-6 overflow-hidden relative select-none">
-      {/* Background glow lines */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-900/20 via-blue-500/10 to-blue-900/20 pointer-events-none" />
+    <div className="w-full bg-[#f8fafd] border-y border-slate-200/80 py-5 overflow-hidden relative select-none">
+      {/* Subtle backdrop gradient */}
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-slate-50/20 to-blue-50/50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {/* Infinite marquee for partners */}
@@ -23,27 +23,27 @@ export function PartnerStrip() {
           {[...partners, ...partners].map((item, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-3 mx-8 opacity-80 hover:opacity-100 transition-opacity"
+              className="flex items-center gap-3 mx-10 text-slate-400 hover:text-[#081b47] opacity-80 hover:opacity-100 transition-all duration-200"
             >
               {item.type === "techlogo" ? (
-                <div className="flex items-center gap-2.5 text-white">
-                  {/* 3x3 rounded dot matrix logo mark matching reference */}
-                  <div className="grid grid-cols-3 gap-1 w-6 h-6">
+                <div className="flex items-center gap-2.5">
+                  {/* 3x3 rounded dot matrix logo mark */}
+                  <div className="grid grid-cols-3 gap-1 w-5 h-5">
                     {Array.from({ length: 9 }).map((_, i) => (
-                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-current" />
                     ))}
                   </div>
-                  <span className="font-extrabold tracking-widest text-base sm:text-lg">
+                  <span className="font-extrabold tracking-widest text-sm sm:text-base font-sans">
                     TECHLOGO
                   </span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2.5 text-white">
-                  {/* Oracle Stadium Oval Logo Mark matching reference */}
-                  <div className="w-8 h-4 rounded-full border-2 border-white flex items-center justify-center">
-                    <div className="w-4 h-1.5 rounded-full border border-white" />
+                <div className="flex items-center gap-2.5">
+                  {/* Oracle Stadium Oval Logo Mark */}
+                  <div className="w-7 h-3.5 rounded-full border-2 border-current flex items-center justify-center">
+                    <div className="w-3.5 h-1.5 rounded-full border border-current" />
                   </div>
-                  <span className="font-black tracking-[0.2em] text-base sm:text-lg font-sans">
+                  <span className="font-black tracking-[0.2em] text-sm sm:text-base font-sans">
                     ORACLE
                   </span>
                 </div>

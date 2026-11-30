@@ -97,7 +97,7 @@ export function BookCallModal({
         {/* Close Button */}
         <button
           onClick={handleReset}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
@@ -106,13 +106,13 @@ export function BookCallModal({
         {!submitted ? (
           <div>
             <div className="mb-6 space-y-1">
-              <span className="inline-block bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+              <span className="inline-block bg-blue-50 text-[#1e4cd6] border border-blue-200/80 text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1">
                 Executive Discovery Call
               </span>
               <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
                 Architect Your Oracle Transformation
               </h3>
-              <p className="text-xs text-slate-500 font-normal">
+              <p className="text-xs sm:text-sm text-slate-500 font-normal">
                 Schedule a 30-minute strategic consultation with our GCC Oracle enterprise architects.
               </p>
             </div>
@@ -242,7 +242,7 @@ export function BookCallModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition-all duration-200 shadow-md hover:shadow-emerald-500/30 flex items-center justify-center"
+                  className="w-full bg-[#081b47] hover:bg-[#1e4cd6] disabled:bg-slate-300 text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   {loading ? "Confirming Appointment..." : "Confirm Discovery Session"}
                 </button>

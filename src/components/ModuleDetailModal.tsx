@@ -42,7 +42,7 @@ export function ModuleDetailModal({
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
@@ -50,7 +50,7 @@ export function ModuleDetailModal({
 
         {/* Modal Header */}
         <div className="mb-6 space-y-1">
-          <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200 inline-block mb-1">
+          <span className="text-[11px] font-bold text-[#1e4cd6] uppercase tracking-wider bg-blue-50 px-3 py-0.5 rounded-full border border-blue-200/80 inline-block mb-1">
             Oracle Specialization Deck
           </span>
           <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -114,7 +114,7 @@ export function ModuleDetailModal({
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             Back to Overview
           </button>
@@ -123,7 +123,7 @@ export function ModuleDetailModal({
               onClose();
               onRequestWalkthrough(product.title);
             }}
-            className="w-full sm:w-auto bg-[#1e4cd6] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full transition-all shadow-md shadow-blue-600/30"
+            className="w-full sm:w-auto bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full transition-all shadow-md shadow-blue-950/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Request Module Walkthrough
           </button>

@@ -38,9 +38,9 @@ export function CtaBanner({ onOpenBookCall }: CtaBannerProps) {
               <div className="pt-2">
                 <button
                   onClick={onOpenBookCall}
-                  className="bg-[#081b47] hover:bg-blue-900 text-white font-medium text-xs sm:text-sm px-6 py-2.5 rounded-full transition-all duration-200 flex items-center gap-2 group shadow-sm"
+                  className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all duration-200 flex items-center gap-2 group shadow-md shadow-blue-950/15 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
-                  <span>Book a Discover Call</span>
+                  <span>Book a Discovery Call</span>
                   <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
                     <ChevronRight className="w-3.5 h-3.5" />
                   </div>

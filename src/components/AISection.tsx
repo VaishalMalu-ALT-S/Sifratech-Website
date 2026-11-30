@@ -51,7 +51,7 @@ export function AISection({ onOpenBookCall }: AISectionProps) {
             <div className="pt-2">
               <button
                 onClick={onOpenBookCall}
-                className="bg-[#1e4cd6] hover:bg-blue-600 text-white font-medium text-xs sm:text-sm px-6 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-blue-600/30"
+                className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Book a Discovery Call
               </button>

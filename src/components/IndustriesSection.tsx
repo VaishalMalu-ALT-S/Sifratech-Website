@@ -139,7 +139,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous industries"
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -147,7 +147,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next industries"
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-[#081b47] hover:text-white hover:border-[#081b47] flex items-center justify-center transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <ArrowRight className="w-4 h-4" />
             </button>

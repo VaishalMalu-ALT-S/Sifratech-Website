@@ -122,7 +122,7 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
           <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={onOpenBookCall}
-              className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs tracking-wide px-5 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 hover:scale-105 active:scale-95"
+              className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs tracking-wide px-5 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               Book a Call
             </button>
@@ -132,14 +132,15 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
           <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={onOpenBookCall}
-              className="sm:hidden bg-[#081b47] text-white font-bold text-[11px] px-3.5 py-1.5 rounded-full"
+              className="sm:hidden bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-[11px] px-3.5 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               Book Call
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900"
-              aria-label="Toggle Navigation Menu"
+              className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -149,27 +150,27 @@ export function Navbar({ onOpenBookCall }: NavbarProps) {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#030919]/95 backdrop-blur-xl border-b border-blue-900/40 px-4 pt-4 pb-6 space-y-3 animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-xl px-4 pt-4 pb-6 space-y-3 animate-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.id)}
-                className="text-sm font-medium px-4 py-2.5 rounded-lg text-slate-200 hover:bg-blue-900/40 hover:text-white transition-colors"
+                className="text-sm font-semibold px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-[#081b47] transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-blue-900/30 flex flex-col gap-2">
+          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenBookCall();
               }}
-              className="w-full bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 font-bold text-sm py-3 rounded-xl flex items-center justify-center"
+              className="w-full bg-[#081b47] hover:bg-[#1e4cd6] text-white font-bold text-xs py-3 rounded-full transition-colors shadow-md shadow-blue-950/15"
             >
               Book a Discovery Call
             </button>

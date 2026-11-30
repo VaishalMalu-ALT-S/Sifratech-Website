@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -19,6 +23,12 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     overflow-x: hidden;
   }
+
+  /* Consistent focus visible style across all interactive elements */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1e4cd6;
+  }
 }
 
 /* Custom Scrollbar */
@@ -26,14 +36,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030a1a;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e3a8a;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #94a3b8;
 }
 
 /* Pause marquee on hover */
@@ -43,10 +53,36 @@
 
 /* Glassmorphism helpers */
 .glass-panel-dark {
-  background: rgba(6, 17, 40, 0.75);
+  background: rgba(8, 27, 71, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+/* Standardized Design System Component Utilities */
+@layer components {
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/90 text-[#1e4cd6] border border-blue-200/80 text-[11px] font-bold tracking-wider uppercase backdrop-blur-xs;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#081b47] hover:bg-[#1e4cd6] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-md shadow-blue-950/15 hover:shadow-lg hover:shadow-blue-900/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-[#081b47] border border-slate-200 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-xs hover:border-blue-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1e4cd6] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/35 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2;
+  }
 }
 
 @keyframes drift-slow {
@@ -80,17 +116,13 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-drift-slow,
+  .animate-drift-reverse {
     animation: none !important;
   }
   * {
     transition-duration: 0.01ms !important;
   }
-}
-
-.glass-panel-light {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
 }
