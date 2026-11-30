@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface AISectionProps {
   onOpenBookCall: () => void;
@@ -48,13 +49,19 @@ export function AISection({ onOpenBookCall }: AISectionProps) {
               We don&apos;t just apply AI inside Oracle — we use it to accelerate discovery, improve project delivery, and unlock Oracle&apos;s latest AI capabilities for our clients.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 onClick={onOpenBookCall}
                 className="bg-[#081b47] hover:bg-[#1e4cd6] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition-all duration-200 shadow-md shadow-blue-950/15 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Book a Discovery Call
               </button>
+              <Link
+                href="/ai-solutions"
+                className="bg-white hover:bg-slate-50 text-[#081b47] font-semibold text-xs sm:text-sm px-6 py-3 rounded-full border border-slate-200 transition-colors shadow-xs"
+              >
+                Explore AI Architecture
+              </Link>
             </div>
           </div>
         </div>

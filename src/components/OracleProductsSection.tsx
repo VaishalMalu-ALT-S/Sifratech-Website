@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export interface OracleProductItem {
   id: string;
+  slug?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -41,6 +43,7 @@ export function OracleProductsSection({
   const products: Record<string, OracleProductItem> = {
     financials: {
       id: "financials",
+      slug: "oracle-financials",
       title: "Oracle Financials",
       subtitle: "GL, AP, AR, FA, Cash Management & Automated Tax",
       description: "Unified chart of accounts, multi-currency financial consolidation, and automated tax compliance engineered for GCC conglomerates.",
@@ -52,6 +55,7 @@ export function OracleProductsSection({
     },
     scm: {
       id: "scm",
+      slug: "supply-chain-manufacturing",
       title: "Supply Chain & Manufacturing",
       subtitle: "Keep warehouses, sourcing, and shop floors moving in sync without manual stock reconciliations.",
       description: "End-to-end supply chain orchestration unifying procurement, warehouse management, logistics, and shop-floor execution.",
@@ -73,6 +77,7 @@ export function OracleProductsSection({
     },
     hcm: {
       id: "hcm",
+      slug: "hcm-hrms",
       title: "HCM & HRMS",
       subtitle: "Empower HR teams with stress-free UAE WPS, Saudi GOSI payroll, and mobile self-service.",
       description: "Modern human capital management engineered around GCC employment laws, localized labor quotas, and employee self-service.",
@@ -94,6 +99,7 @@ export function OracleProductsSection({
     },
     reports: {
       id: "reports",
+      slug: "reports-analytics",
       title: "Reports & Analytics",
       subtitle: "OTBI, BI Publisher, Power BI & Executive Dashboards",
       description: "Executive business intelligence turning ERP transactional data into real-time decision support, automated regulatory bursting, and KPI dashboards.",
@@ -105,6 +111,7 @@ export function OracleProductsSection({
     },
     middleware: {
       id: "middleware",
+      slug: "middleware-oic",
       title: "Middleware - OIC",
       subtitle: "Connect Oracle Cloud seamlessly with GCC banks, logistics, and legacy tools via clean APIs.",
       description: "High-performance enterprise middleware connecting Oracle ERP with legacy mainframes, third-party logistics, payment gateways, and CRM portals.",
@@ -146,6 +153,7 @@ export function OracleProductsSection({
     },
     ppm: {
       id: "ppm",
+      slug: "oracle-ppm",
       title: "Oracle PPM (Projects)",
       subtitle: "Give project directors live WBS margin control, FIDIC claims tracking, and clean CapEx billing.",
       description: "Comprehensive capital expenditure and contracting lifecycle management tailored for Middle East construction and energy.",
@@ -187,6 +195,7 @@ export function OracleProductsSection({
     },
     vbcs: {
       id: "vbcs",
+      slug: "vbcs-redwood",
       title: "VBCS & Redwood",
       subtitle: "Craft modern, upgrade-safe portals and bilingual mobile apps tailored to your teams.",
       description: "Extending Oracle Cloud seamlessly with modern Redwood-aligned custom applications, external supplier portals, and mobile-first UIs.",
@@ -344,10 +353,14 @@ export function OracleProductsSection({
                       </span>
                     ))}
                   </div>
-                  <div className="pt-2 inline-flex items-center gap-2 text-xs font-bold text-[#081b47] group-hover:text-[#1e4cd6] transition-colors">
+                  <Link
+                    href={`/what-we-offer/${products.financials.slug}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="pt-2 inline-flex items-center gap-2 text-xs font-bold text-[#081b47] group-hover:text-[#1e4cd6] transition-colors"
+                  >
                     <span>Explore Financials Architecture</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  </Link>
                 </div>
 
                 {/* 3D Finance Asset */}
@@ -443,10 +456,14 @@ export function OracleProductsSection({
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e4cd6] shrink-0">
+                    <Link
+                      href={`/what-we-offer/${product.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e4cd6] hover:text-[#081b47] shrink-0"
+                    >
                       <span>Details</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                    </span>
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -493,10 +510,14 @@ export function OracleProductsSection({
                   </div>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-sky-300 group-hover:text-white transition-colors">
+                <Link
+                  href={`/what-we-offer/${products.reports.slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-sky-300 group-hover:text-white transition-colors"
+                >
                   <span>Explore OTBI & Power BI</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </div>
+                </Link>
               </div>
 
               {/* VBCS & Redwood Card */}
@@ -533,10 +554,14 @@ export function OracleProductsSection({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1e4cd6]">
+                <Link
+                  href={`/what-we-offer/${products.vbcs.slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1e4cd6] hover:text-[#081b47] transition-colors"
+                >
                   <span>Explore Redwood Extensions</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
+                </Link>
               </div>
             </div>
           </div>

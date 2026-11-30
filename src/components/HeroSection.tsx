@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 interface HeroSectionProps {
@@ -206,12 +207,12 @@ export function HeroSection({ onOpenBookCall }: HeroSectionProps) {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
 
-            <a
-              href="#case-studies"
+            <Link
+              href="/case-studies"
               className="bg-white/85 hover:bg-white text-[#081b47] font-semibold text-xs sm:text-sm px-8 py-4 rounded-full border border-slate-200/90 transition-all duration-200 backdrop-blur-md shadow-xs"
             >
               Explore Case Outcomes
-            </a>
+            </Link>
           </div>
         </div>
 

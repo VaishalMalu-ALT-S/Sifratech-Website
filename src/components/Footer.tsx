@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import {
   Linkedin,
@@ -11,23 +12,32 @@ import {
 } from "lucide-react";
 
 interface FooterProps {
-  onOpenBookCall: () => void;
+  onOpenBookCall?: () => void;
 }
 
 export function Footer({ onOpenBookCall }: FooterProps) {
+  const handleContactClick = (e: React.MouseEvent) => {
+    if (onOpenBookCall) {
+      e.preventDefault();
+      onOpenBookCall();
+    }
+  };
+
   return (
     <footer id="footer" className="bg-white border-t border-slate-200 text-slate-700 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-200">
           {/* Left Column: Brand & Tagline & Socials */}
           <div className="lg:col-span-5 space-y-4">
-            <BrandLogo variant="dark" showTagline />
+            <Link href="/" className="inline-block">
+              <BrandLogo variant="dark" showTagline />
+            </Link>
 
             <p className="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed font-normal">
-              Delivering world-class enterprise AI, Oracle ERP, and Digital Transformation solutions.
+              Delivering world-class enterprise AI, Oracle Fusion Cloud, and Digital Transformation solutions across UAE, Saudi Arabia, and Qatar.
             </p>
 
-            {/* Social Icons matching reference */}
+            {/* Social Icons */}
             <div className="flex items-center gap-3 pt-2 text-slate-400">
               <a
                 href="https://facebook.com"
@@ -77,31 +87,36 @@ export function Footer({ onOpenBookCall }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 2: Services */}
+          {/* Column 2: Practices & Services */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Services
+              Offerings
             </h4>
             <ul className="space-y-2 text-xs text-slate-500">
               <li>
-                <a href="#what-we-offer" className="hover:text-blue-600 transition-colors">
-                  Oracle ERP
-                </a>
+                <Link href="/what-we-offer" className="hover:text-blue-600 transition-colors">
+                  Oracle ERP Cloud
+                </Link>
               </li>
               <li>
-                <a href="#ai-solutions" className="hover:text-blue-600 transition-colors">
+                <Link href="/ai-solutions" className="hover:text-blue-600 transition-colors">
                   AI Solutions
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#industries" className="hover:text-blue-600 transition-colors">
-                  Digital Twin
-                </a>
+                <Link href="/industries" className="hover:text-blue-600 transition-colors">
+                  Sectors &amp; Industries
+                </Link>
               </li>
               <li>
-                <a href="#case-studies" className="hover:text-blue-600 transition-colors">
-                  Data Engineering
-                </a>
+                <Link href="/case-studies" className="hover:text-blue-600 transition-colors">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/what-we-offer/middleware-oic" className="hover:text-blue-600 transition-colors">
+                  Middleware &amp; OIC
+                </Link>
               </li>
             </ul>
           </div>
@@ -113,78 +128,79 @@ export function Footer({ onOpenBookCall }: FooterProps) {
             </h4>
             <ul className="space-y-2 text-xs text-slate-500">
               <li>
-                <a href="#about-us" className="hover:text-blue-600 transition-colors">
+                <Link href="/#about-us" className="hover:text-blue-600 transition-colors">
                   About Us
-                </a>
-              </li>
-              <li id="career">
-                <a href="#career" onClick={onOpenBookCall} className="hover:text-blue-600 transition-colors">
-                  Careers (Hiring)
-                </a>
-              </li>
-              <li id="events-blogs">
-                <a href="#events-blogs" onClick={onOpenBookCall} className="hover:text-blue-600 transition-colors">
-                  Events & Blogs
-                </a>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={onOpenBookCall}
-                  className="hover:text-blue-600 transition-colors text-left"
-                >
+                <Link href="/careers" className="hover:text-blue-600 transition-colors">
+                  Careers (Hiring)
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights" className="hover:text-blue-600 transition-colors">
+                  Insights &amp; Research
+                </Link>
+              </li>
+              <li>
+                <Link href="/gcc-compliance" className="hover:text-blue-600 transition-colors">
+                  GCC Compliance
+                </Link>
+              </li>
+              <li>
+                <Link href="/book-a-call" onClick={handleContactClick} className="hover:text-blue-600 transition-colors">
                   Contact
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact */}
+          {/* Column 4: Contact & Locations */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Contact
+              Locations &amp; Inquiries
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-500">
               <li>
-                <button
-                  onClick={onOpenBookCall}
+                <Link
+                  href="/book-a-call"
+                  onClick={handleContactClick}
                   className="font-medium text-blue-600 hover:text-blue-700 transition-colors"
                 >
-                  Get in Touch →
-                </button>
+                  Schedule Executive Briefing →
+                </Link>
               </li>
-              <li>
-                <button
-                  onClick={onOpenBookCall}
-                  className="hover:text-blue-600 transition-colors"
-                >
-                  Request a Consultation
-                </button>
-              </li>
-              <li className="pt-1 text-slate-600">
+              <li className="pt-1 text-slate-700 font-semibold">
                 info@sifratech.com
               </li>
               <li className="text-slate-600">
-                Dubai Internet City, Dubai, UAE
+                Dubai Internet City, Building 3, Level 4, Dubai, UAE
+              </li>
+              <li className="text-slate-600">
+                Al Olaya District, King Fahd Road, Riyadh, KSA
+              </li>
+              <li className="text-slate-600">
+                West Bay, Tornado Tower, Doha, Qatar
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar matching reference: "© Copyright by Sifratech. All rights reserved." */}
+        {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>© Copyright by Sifratech. All rights reserved.</p>
           <div className="flex items-center gap-4 text-slate-400">
-            <a href="#" className="hover:text-slate-600 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-slate-600 transition-colors">
               Privacy Policy
-            </a>
+            </Link>
             <span>•</span>
-            <a href="#" className="hover:text-slate-600 transition-colors">
+            <Link href="/terms-of-service" className="hover:text-slate-600 transition-colors">
               Terms of Service
-            </a>
+            </Link>
             <span>•</span>
-            <a href="#" className="hover:text-slate-600 transition-colors">
+            <Link href="/gcc-compliance" className="hover:text-slate-600 transition-colors">
               GCC Compliance
-            </a>
+            </Link>
           </div>
         </div>
       </div>

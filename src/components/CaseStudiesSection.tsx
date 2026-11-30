@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Play, Pause, Volume2, VolumeX, Maximize2 } from "lucide-react";
 
 interface CaseStudiesSectionProps {
@@ -10,6 +11,7 @@ interface CaseStudiesSectionProps {
 
 interface CaseStudyStory {
   id: string;
+  slug: string;
   num: string;
   shortLabel: string;
   portalUrl: string;
@@ -49,6 +51,7 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
   const stories: CaseStudyStory[] = [
     {
       id: "cs-01",
+      slug: "uae-construction",
       num: "01",
       shortLabel: "UAE Construction",
       portalUrl: "erp.gcc-contracting.ae/oracle-ppm",
@@ -77,6 +80,7 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
     },
     {
       id: "cs-02",
+      slug: "ksa-healthcare",
       num: "02",
       shortLabel: "KSA Healthcare",
       portalUrl: "cloud.riyadh-medgroup.sa/zatca-hub",
@@ -105,6 +109,7 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
     },
     {
       id: "cs-03",
+      slug: "qatar-maritime",
       num: "03",
       shortLabel: "Qatar Maritime",
       portalUrl: "ops.doha-maritime.qa/oic-bridge",
@@ -133,6 +138,7 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
     },
     {
       id: "cs-04",
+      slug: "dubai-hospitality",
       num: "04",
       shortLabel: "Dubai Hospitality",
       portalUrl: "hcm.luxury-resorts.ae/wps-cloud",
@@ -413,13 +419,21 @@ export function CaseStudiesSection({ onOpenBookCall }: CaseStudiesSectionProps) 
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => onOpenBookCall(`Case Study Walkthrough: ${active.title}`)}
-                    className="bg-[#1e4cd6] hover:bg-[#081b47] text-white font-semibold text-xs px-5 py-2.5 rounded-full transition-all duration-200 inline-flex items-center justify-center gap-2 shrink-0 shadow-md shadow-blue-600/20 group"
-                  >
-                    <span>Explore Case</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Link
+                      href={`/case-studies/${active.slug}`}
+                      className="bg-[#1e4cd6] hover:bg-[#081b47] text-white font-semibold text-xs px-5 py-2.5 rounded-full transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 group"
+                    >
+                      <span>Explore Case</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                    <button
+                      onClick={() => onOpenBookCall(`Case Study Walkthrough: ${active.title}`)}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-4 py-2.5 rounded-full transition-colors hidden sm:inline-block"
+                    >
+                      Walkthrough
+                    </button>
+                  </div>
                 </div>
               </div>
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface IndustriesSectionProps {
@@ -10,6 +11,7 @@ interface IndustriesSectionProps {
 
 interface IndustryItem {
   id: string;
+  slug: string;
   num: string;
   name: string;
   subtitle: string;
@@ -24,6 +26,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
   const industries: IndustryItem[] = [
     {
       id: "construction",
+      slug: "construction-engineering",
       num: "01",
       name: "Construction & Engineering",
       subtitle: "Project delivery & cost control",
@@ -36,6 +39,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
     },
     {
       id: "healthcare",
+      slug: "healthcare-medical",
       num: "02",
       name: "Healthcare & Medical",
       subtitle: "Clinical & financial operations",
@@ -48,6 +52,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
     },
     {
       id: "oil-gas",
+      slug: "oil-gas",
       num: "03",
       name: "Oil & Gas",
       subtitle: "Upstream & supply chain",
@@ -60,6 +65,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
     },
     {
       id: "hospitality",
+      slug: "hospitality",
       num: "04",
       name: "Hospitality",
       subtitle: "Hotels, workforce & finance",
@@ -72,6 +78,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
     },
     {
       id: "marine",
+      slug: "marine",
       num: "05",
       name: "Marine",
       subtitle: "Fleet & maritime logistics",
@@ -84,6 +91,7 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
     },
     {
       id: "manufacturing",
+      slug: "manufacturing",
       num: "06",
       name: "Industrial Manufacturing",
       subtitle: "Production & quality control",
@@ -221,10 +229,14 @@ export function IndustriesSection({ onOpenBookCall }: IndustriesSectionProps) {
 
                   {/* Clean Text Action Link */}
                   <div className="pt-2 flex items-center justify-between border-t border-white/15">
-                    <span className="text-xs font-semibold text-white group-hover:text-sky-200 transition-colors flex items-center gap-1.5">
+                    <Link
+                      href={`/industries/${ind.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs font-semibold text-white group-hover:text-sky-200 transition-colors flex items-center gap-1.5"
+                    >
                       <span>Explore Advisory</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                    </span>
+                    </Link>
                     <span className="text-[10px] text-slate-400 font-medium">
                       GCC Practice
                     </span>
